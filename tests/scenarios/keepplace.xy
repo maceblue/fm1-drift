@@ -1,0 +1,101 @@
+# the FM-1 as it was left, after a power-off: each track's DRIFT with its project (saved by itself), and the page, the
+# bar, the track and the scene, saved by themselves when nothing else changed
+wait 300
+# DRIFT on T2 and T3, NEW DRIFT EVERY 1 loop, another variation
+track 2
+tap SEQ
+tapkey w0
+tap SEL
+row DRIFT
+turn ALGO 4
+expect drift2 40
+expect dirty 1
+row NEW DRIFT EVERY
+turn ALGO -2
+expect driftev2 0
+row NEW DRIFT NOW
+tap SEL
+track 3
+tap SEL
+row DRIFT
+turn ALGO 10
+tap HOME
+wait 4500
+expect dirty 0
+reboot
+wait 300
+expect drift1 0
+expect drift2 40
+expect driftev2 0
+expect drift3 100
+expect driftev3 2
+expect track 3
+expect page Steps
+expect dirty 0
+# only the page and the track changed: nothing unsaved, and kept all the same 10 s later
+track 2
+tap ENV
+turn SELECT 1
+expect page Filter
+expect dirty 0
+wait 11500
+reboot
+wait 300
+expect page Filter
+expect track 2
+expect drift2 40
+expect dirty 0
+# ... not sooner: a flash write each
+tap EDIT
+wait 3000
+reboot
+wait 300
+expect page Filter
+# an encoder alone counts as a touch too
+turn SELECT 1
+wait 5000
+turn SELECT -1
+turn SELECT -1
+wait 6000
+reboot
+wait 300
+expect page Filter
+# another project: its own DRIFT (a new one: off); the first one's comes back with it
+tap GLO
+tap SEL
+row NEW PROJECT
+tap SEL
+wait 100
+tap SEL
+wait 200
+expect drift2 0
+expect drift3 0
+expect driftev2 2
+wait 4500
+expect projslot 2
+tap HOME
+tap GLO
+tap SEL
+row PROJECT 1
+tap SEL
+wait 300
+expect projslot 1
+expect drift2 40
+expect driftev2 0
+expect drift3 100
+# AUTOSAVE off: the place waits for SAVE too
+tap HOME
+tap GLO
+tap SEL
+row AUTOSAVE
+turn ALGO -1
+tap HOME
+tap SAVE
+wait 100
+expect dirty 0
+track 2
+tap LFO
+wait 12000
+reboot
+wait 300
+expect page Mix

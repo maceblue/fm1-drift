@@ -727,6 +727,14 @@ int app_expect(const char *what, int *got)
         *got = engine_fx_room((atoi(what + 6) - 1) & 1);
     else if (!strcmp(what, "mstroom"))              /* Master FX's memory holds its effect */
         *got = engine_master_room();
+    else if (!strncmp(what, "driftev", 7) && isnum(what + 7))   /* driftevT: track T's NEW DRIFT EVERY, 0..4 */
+        *got = seq.drift_every[(atoi(what + 7) - 1 + NTRK) % NTRK];
+    else if (!strncmp(what, "driftseed", 9) && isnum(what + 9))   /* driftseedT: which variations */
+        *got = (int)(seq.drift_seed[(atoi(what + 9) - 1 + NTRK) % NTRK] & 0x7FFFFFFFu);
+    else if (!strncmp(what, "drift", 5) && isnum(what + 5))   /* driftT: track T's DRIFT, 0..100 */
+        *got = seq.drift[(atoi(what + 5) - 1 + NTRK) % NTRK];
+    else if (!strcmp(what, "track"))                /* the track picked, from 1 */
+        *got = proj.trk_sel + 1;
     else if (!strcmp(what, "slot_reads"))           /* project_exists's reads of the flash so far */
         *got = (int)slot_reads;
     else if (!strcmp(what, "projslot"))             /* the open project's slot, from 1 (0: none yet) */

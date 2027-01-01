@@ -1439,6 +1439,50 @@ int project_load(int slot)
 static void count_next(void);                         /* (below: the save count) */
 /* 0 = saved and verified; -1 = the settings failed; -7 = the patterns do not fit (nothing written) */
 static int project_write(int slot);
+/* Drift's own, in a project of the same format, so LOOM-8 opens it too and older projects open here: in the WEAVE
+ * track's drum kit (par[TP_DRUM0 ..]: an aux track has none, and LOOM-8 reads and writes nothing there), behind a tag:
+ * each track's DRIFT (amount, NEW DRIFT EVERY, which variations: 4 bytes), then ui_where's four. No tag (a project
+ * LOOM-8 or an older Drift saved): DRIFT off, as it was */
+#define KEEP_TRK 6u
+#define KEEP_LEN (4u + NTRK * KEEP_TRK + 4u)
+#define KEEP_P (proj.trk[AUX_WEAVE].par + TP_DRUM0)
+_Static_assert(KEEP_LEN <= 11u * DP_N, "Drift's own values past the WEAVE track's drum kit");
+static const uint8_t KEEP_TAG[4] = {'D', 'R', 'F', '1'};
+static int keep_there(void) { return !memcmp(KEEP_P, KEEP_TAG, 4); }
+void project_keep(void)
+{
+    uint8_t *p = KEEP_P;
+    memcpy(p, KEEP_TAG, 4);
+    p += 4;
+    for (int t = 0; t < NTRK; t++, p += KEEP_TRK) {
+        p[0] = seq.drift[t];
+        p[1] = seq.drift_every[t];
+        put32(p + 2, seq.drift_seed[t]);
+    }
+    ui_where(p);
+}
+int project_kept_at(uint8_t *at)
+{
+    memcpy(at, KEEP_P + 4u + NTRK * KEEP_TRK, 4);
+    return keep_there();
+}
+int project_moved(void)
+{
+    uint8_t now[4], was[4];
+    ui_where(now);
+    return project_kept_at(was) && memcmp(now, was, 4) != 0;
+}
+static void drift_apply(void)                     /* the project's DRIFT to the sequencer (none kept: off) */
+{
+    const uint8_t *p = KEEP_P + 4;
+    const int on = keep_there();
+    for (int t = 0; t < NTRK; t++, p += KEEP_TRK) {
+        seq.drift[t] = on && p[0] <= 100u ? p[0] : 0;
+        seq.drift_every[t] = on && p[1] <= DRIFT_HOLD ? p[1] : DRIFT_EVERY_DEF;
+        if (on)
+            seq.drift_seed[t] = get32(p + 2);
+    }
+}
 static void project_live(void)                    /* the sequencer's live values into proj */
 {
     proj.tempo_x10 = (uint16_t)(seq_tempo(&seq) * 10.0f + 0.5f);
@@ -1446,6 +1490,7 @@ static void project_live(void)                    /* the sequencer's live values
     proj.send_notes = seq.send_notes;
     proj.metronome = seq.metronome;
     proj.scene = seq.scene;
+    project_keep();
 }
 int project_save(int slot)
 {
@@ -2081,6 +2126,7 @@ void project_apply(void)
     seq.clock = proj.clock < SEQ_NCLK ? proj.clock : SEQ_CLK_RECEIVE;
     seq.send_notes = proj.send_notes;
     seq.loop_free = (uint8_t)((proj.rsv[2] & 8u) != 0);   /* (pages.c LOOP_FREE: a loop throw let go drifts) */
+    drift_apply();
     seq.metronome = proj.metronome < SEQ_NMETRO ? proj.metronome : SEQ_METRO_REC;
     engine_scene(proj.scene < NSCENE ? proj.scene : 0, 0);
     engine_metronome(seq.metronome);

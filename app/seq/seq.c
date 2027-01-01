@@ -5345,7 +5345,7 @@ void seq_init(seq_t *s, patterns_t *P, uint8_t (*par)[NTP_ALL])
         tr->rng = 0x9E3779B9u * (uint32_t)(t + 1);
         if (t < NTRK) {
             s->drift_seed[t] = st_hash((uint32_t)t + 77u);
-            s->drift_every[t] = 2;        /* a new variation every 4 passes */
+            s->drift_every[t] = DRIFT_EVERY_DEF;
         }
         tr->to_next = NEVER;
         tr->sub_to_next = NEVER;

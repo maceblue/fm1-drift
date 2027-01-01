@@ -63,4 +63,14 @@ case " $* " in
         "$PY" base/tools/build.py app "$@"
         exec "$PY" tools/emu_page.py;;
 esac
-exec "$PY" base/tools/build.py app "$@"
+# a release's two files for the FM-1 under Drift's own name too (drift-0.1.fwsc, drift-0.1-res.bin: the same bytes; an
+# installer finds the second by the first's name)
+rel=; prev=
+for x in "$@"; do [ "$prev" = --release ] && rel=$x; prev=$x; done
+"$PY" base/tools/build.py app "$@"
+case " $* " in *" --host "*) rel=;; esac
+if [ -n "$rel" ]; then
+    cp "app/build/loom-$rel.fwsc" "app/build/drift-$rel.fwsc"
+    cp "app/build/loom-$rel-res.bin" "app/build/drift-$rel-res.bin"
+    echo "drift    app/build/drift-$rel.fwsc and drift-$rel-res.bin"
+fi

@@ -52,6 +52,14 @@ Stand: 1. Januar 2027. Diese Datei zuerst lesen, wenn eine neue Unterhaltung ode
 zusammen, darunter „by mace“. Dauert 3 Sekunden; jede Taste und jeder Regler beendet sie sofort. Der Start wird nicht
 verzögert. Im Simulator läuft sie nur auf den Befehl `bootanim` (Test: `tests/scenarios/bootanim.xy`).
 
+**Weitermachen, wo man war** (`app/project.c`: KEEP, `app/ui.c`: `where_back`, `autosave`)
+- Mit jedem Projekt gespeichert: Drift je Spur (Stärke, Wechsel, welche Variation), dazu Seite, Takt, Spur und Szene.
+- LOOM-8 speichert Änderungen von selbst 3 Sekunden nach dem Stoppen, wenn es still ist. Wurde nur die Seite oder Spur
+  gewechselt, speichert Drift das nach 10 Sekunden Ruhe (seltener, weil jedes Mal der Flash beschrieben wird).
+- Während der Wiedergabe wird nicht gespeichert, das würde den Ton unterbrechen. Mit AUTOSAVE off zählt nur SAVE.
+- Das Projektformat bleibt 40: Die Werte liegen hinter der Marke `DRF1` im ungenutzten Drum-Kit der WEAVE-Spur. Ältere
+  Projekte laden wie bisher (Drift aus), und LOOM-8 kann Drift-Projekte weiter öffnen. Test: `tests/scenarios/keepplace.xy`.
+
 **FM-1 als Bedienfeld der Browser-Version** (`app/web/emu/app.js`)
 - Mit der Firmware [RemoteFM1](https://github.com/Quixotic7/RemoteFM1): alle Tasten, Drehregler und MASTER, Bild und
   Lichter zurück zum Gerät. Ton kommt aus dem Computer.
@@ -85,10 +93,13 @@ Gibt es für den Rechner kein fertiges Zig-Paket (Linux auf ARM): `pip install z
 3. **Drei Dateien aus JieLis AC79-SDK** (Tag `AC79NN_SDK_V1.2.1_2023-12-13`, gitee.com) unter
    `SDK/cpu/wl82/tools/`: `uboot.boot`, `cfg_tool.bin`, `cfg/eq_cfg_hw.bin`. Die Prüfsummen stehen in `base/tools/build.py`
    (`SDK_SHA256`). Die Dateien liegen nicht in diesem Repo. Marcus hat sie als `fm1-chip.zip`.
-4. **Bauen:** `UPKR=/pfad/zu/upkr ./build.sh --sdk /pfad/zu/SDK --release 0.90`
+4. **Bauen:** `UPKR=/pfad/zu/upkr ./build.sh --sdk /pfad/zu/SDK --release 0.1`
 
-Ergebnis: `app/build/loom-0.90.fwsc` und `loom-0.90-res.bin`. Immer mit `--release` bauen: Eine Entwicklungs-Version mit
-Diagnose kann für den Programmbereich zu groß sein. Die Nummer 0.90 ist selbst vergeben, keine offizielle Version.
+Ergebnis: `app/build/drift-0.1.fwsc` und `drift-0.1-res.bin` (dieselben Dateien liegen dort auch als `loom-0.1…`, die
+braucht der Bau der Seite). Beide müssen denselben Namensanfang haben, sonst findet der Installer die zweite nicht. Immer
+mit `--release` bauen: Eine Entwicklungs-Version mit Diagnose kann für den Programmbereich zu groß sein. Die Nummer ist
+Drifts eigene, der FM-1 zeigt sie unter GLO als `drift-0.1`. Die erste Fassung auf dem Gerät hieß noch 0.90. Ein Update
+auf die kleinere Nummer geht, denn verglichen wird nur das Modell.
 
 Gemessen am 1. Januar 2027:
 
@@ -100,7 +111,7 @@ Gemessen am 1. Januar 2027:
 **Der Arbeitsspeicher ist die enge Stelle:** rund 1,7 KB sind noch nutzbar.
 
 ### Aufspielen
-`base/tools/fm1_install.py loom-0.90.fwsc` (braucht `mido` und `python-rtmidi`), die `-res.bin` muss daneben liegen.
+`base/tools/fm1_install.py drift-0.1.fwsc` (braucht `mido` und `python-rtmidi`), die `-res.bin` muss daneben liegen.
 `--info` zeigt nur, was auf dem Gerät läuft.
 
 Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 tools/loom_samples.py factory`.
@@ -122,6 +133,7 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Bedienung über den echten FM-1 | von Marcus bestätigt |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
+| Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.568 B, Arbeitsspeicher wie 0.90), im Simulator geprüft, noch nicht auf dem FM-1 |
 | Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zu RemoteFM1 |
 
 ## Arbeitsregeln
@@ -138,7 +150,8 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 1. Erledigt am 1. Januar 2027: Geräte-Fassung auf dem FM-1 getestet
 2. Rückmeldung zum Klang: zu zahm, zu wild oder richtig?
 3. Erledigt am 1. Januar 2027: Änderungen aus LOOM-8 bis abd6a6f übernommen (38 Commits)
-4. Drift-Einstellung mit dem Projekt speichern (geht bisher beim Ausschalten verloren)
+4. Erledigt am 1. Januar 2027: Drift-Einstellung und letzter Stand bleiben nach dem Ausschalten erhalten (noch nicht auf
+   dem FM-1 getestet)
 5. Anschlagstärke vom FM-1 an die Browser-Version übertragen
 6. Bedienung und Display vereinfachen
 7. Presets für Analog-Chords mit Echo und Wavetable-Flächen

@@ -416,6 +416,7 @@ int seq_step_add_notes(seq_t *s, int trk, int step, const uint8_t *notes, int n,
  * kick, snare and clap: its hats, shaker and conga vary, and quiet ghost snares come in. Nothing is written until
  * seq_drift_keep puts the variation playing now into the pattern (returns the steps it changed) */
 #define DRIFT_HOLD 4
+#define DRIFT_EVERY_DEF 2                /* a new variation every 4 passes */
 int seq_drift_can(const seq_t *s, int trk);        /* a kit or a track that plays notes (not slices, not the chords' source) */
 int seq_drift_keep(seq_t *s, int trk);
 /* step helpers (main loop) */

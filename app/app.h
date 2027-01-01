@@ -19,6 +19,7 @@ extern const int16_t SYNC_MS[16];
 #include "dsp/fx.h"
 
 #define APP_NAME "LOOM-8"
+#define DRIFT_NAME "drift-" APP_VERSION      /* the version as Setup shows it, and its files' name (build.sh) */
 #define APP_BLOCK 256u                  /* frames a render (5.8 ms): fm1-base's USB audio input takes 256-frame halves
                                          * at most (felucca-bsp usb.c); LOOM-8's own platform had 512-frame halves,
                                          * each rendered as two 256-frame calls, which is what the simulator always did */
@@ -441,6 +442,9 @@ int project_exists(int slot);
 int project_slot_info(int slot, uint16_t *tempo_x10, uint8_t *scenes);   /* a slot's tempo and scenes (as saved):
                                                                            * 1, or 0 for an empty slot */
 int project_delete(int slot);           /* the slot emptied, on the card too: 0; -1: it is still there */
+void project_keep(void);                /* each track's DRIFT and where the FM-1 was left (ui_where) into proj (project.c KEEP) */
+int project_moved(void);                /* it was left somewhere else since project_keep: the page, the bar, the track, the scene */
+int project_kept_at(uint8_t *at);       /* where it was left when the project was saved (ui_where's four): 1, 0 none kept */
 int project_last_slot(void);            /* the slot saved or loaded last (0 when none holds a project) */
 int project_touch(int slot);            /* the loaded slot the last: its settings saved again, its count the next */
 int presets_load(void);
@@ -453,5 +457,6 @@ void ui_input_only(void);
 uint32_t ui_input_ms(void);                      /* (plat_ms) when a key or button last changed */
 void ui_redraw(void);
 int ui_dirty(void);
+void ui_where(uint8_t *at);                      /* the page, the bar, the track and the scene shown now */
 int ui_asking(void);                             /* a question is up (the host's expect ask) */
 void ui_say(const char *a, const char *b);
