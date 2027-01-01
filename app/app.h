@@ -19,6 +19,7 @@ extern const int16_t SYNC_MS[16];
 #include "dsp/fx.h"
 
 #define APP_NAME "LOOM-8"
+#define DRIFT_NAME "drift-" APP_VERSION      /* the version as Setup shows it, and its files' name (build.sh) */
 #define APP_BLOCK 256u                  /* frames a render (5.8 ms): fm1-base's USB audio input takes 256-frame halves
                                          * at most (felucca-bsp usb.c); LOOM-8's own platform had 512-frame halves,
                                          * each rendered as two 256-frame calls, which is what the simulator always did */

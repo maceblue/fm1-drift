@@ -93,10 +93,13 @@ Gibt es für den Rechner kein fertiges Zig-Paket (Linux auf ARM): `pip install z
 3. **Drei Dateien aus JieLis AC79-SDK** (Tag `AC79NN_SDK_V1.2.1_2023-12-13`, gitee.com) unter
    `SDK/cpu/wl82/tools/`: `uboot.boot`, `cfg_tool.bin`, `cfg/eq_cfg_hw.bin`. Die Prüfsummen stehen in `base/tools/build.py`
    (`SDK_SHA256`). Die Dateien liegen nicht in diesem Repo. Marcus hat sie als `fm1-chip.zip`.
-4. **Bauen:** `UPKR=/pfad/zu/upkr ./build.sh --sdk /pfad/zu/SDK --release 0.90`
+4. **Bauen:** `UPKR=/pfad/zu/upkr ./build.sh --sdk /pfad/zu/SDK --release 0.1`
 
-Ergebnis: `app/build/loom-0.90.fwsc` und `loom-0.90-res.bin`. Immer mit `--release` bauen: Eine Entwicklungs-Version mit
-Diagnose kann für den Programmbereich zu groß sein. Die Nummer 0.90 ist selbst vergeben, keine offizielle Version.
+Ergebnis: `app/build/drift-0.1.fwsc` und `drift-0.1-res.bin` (dieselben Dateien liegen dort auch als `loom-0.1…`, die
+braucht der Bau der Seite). Beide müssen denselben Namensanfang haben, sonst findet der Installer die zweite nicht. Immer
+mit `--release` bauen: Eine Entwicklungs-Version mit Diagnose kann für den Programmbereich zu groß sein. Die Nummer ist
+Drifts eigene, der FM-1 zeigt sie unter GLO als `drift-0.1`. Die erste Fassung auf dem Gerät hieß noch 0.90. Ein Update
+auf die kleinere Nummer geht, denn verglichen wird nur das Modell.
 
 Gemessen am 1. Januar 2027:
 
@@ -108,7 +111,7 @@ Gemessen am 1. Januar 2027:
 **Der Arbeitsspeicher ist die enge Stelle:** rund 1,7 KB sind noch nutzbar.
 
 ### Aufspielen
-`base/tools/fm1_install.py loom-0.90.fwsc` (braucht `mido` und `python-rtmidi`), die `-res.bin` muss daneben liegen.
+`base/tools/fm1_install.py drift-0.1.fwsc` (braucht `mido` und `python-rtmidi`), die `-res.bin` muss daneben liegen.
 `--info` zeigt nur, was auf dem Gerät läuft.
 
 Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 tools/loom_samples.py factory`.
@@ -130,7 +133,7 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Bedienung über den echten FM-1 | von Marcus bestätigt |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
-| Geräte-Fassung 0.91 (letzter Stand bleibt erhalten) | gebaut (562.568 B, Arbeitsspeicher wie 0.90), im Simulator geprüft, noch nicht auf dem FM-1 |
+| Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.568 B, Arbeitsspeicher wie 0.90), im Simulator geprüft, noch nicht auf dem FM-1 |
 | Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zu RemoteFM1 |
 
 ## Arbeitsregeln
