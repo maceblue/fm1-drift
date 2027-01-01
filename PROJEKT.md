@@ -60,11 +60,6 @@ verzögert. Im Simulator läuft sie nur auf den Befehl `bootanim` (Test: `tests/
 - Das Projektformat bleibt 40: Die Werte liegen hinter der Marke `DRF1` im ungenutzten Drum-Kit der WEAVE-Spur. Ältere
   Projekte laden wie bisher (Drift aus), und LOOM-8 kann Drift-Projekte weiter öffnen. Test: `tests/scenarios/keepplace.xy`.
 
-**FM-1 als Bedienfeld der Browser-Version** (`app/web/emu/app.js`)
-- Mit der Firmware [RemoteFM1](https://github.com/Quixotic7/RemoteFM1): alle Tasten, Drehregler und MASTER, Bild und
-  Lichter zurück zum Gerät. Ton kommt aus dem Computer.
-- Entwicklungs-Versionen mit Live Mirror: dasselbe ohne Bild. Andere Firmwares: nur die Klaviertasten.
-
 **Startfehler der Browser-Version behoben** (`tools/emu_page.py`): Der Kern brach beim Start oft ab, weil die Abfrage der
 Umgebungsvariablen zufällige Werte bekam. Der Fehler steckt auch im Original (Stand b4e1893).
 
@@ -119,7 +114,6 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 - Vorher Chrome und alle MIDI-Programme ganz beenden. Antwortet der FM-1 nicht, neu starten und neu anstecken.
 - Auf dem Mac (macOS 15.3.1, Python 3.13.7) blieb `python-rtmidi` beim Empfangen einmal hängen. Der Starter
   `sicher_starten.py` (auf Marcus' Mac in `Documents/fm1-drift/fm1-aufspielen`, nicht im Repo) umgeht das.
-- Der Installer auf remotefm1.com lehnt Drift ab, weil das Paket für ihn zu groß ist.
 
 ## Testen
 
@@ -131,10 +125,9 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 | Stand | Ergebnis |
 |---|---|
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
-| Bedienung über den echten FM-1 | von Marcus bestätigt |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
-| Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.568 B, Arbeitsspeicher wie 0.90), im Simulator geprüft, noch nicht auf dem FM-1 |
-| Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zu RemoteFM1 |
+| Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.572 B, Arbeitsspeicher wie 0.90); am 1. Januar 2027 von 0.90 aus aufgespielt, startet, Projekte und Klänge erhalten; Ton und Bedienung noch nicht bestätigt |
+| Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zur Originalfirmware |
 
 ## Arbeitsregeln
 
@@ -150,9 +143,8 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 1. Erledigt am 1. Januar 2027: Geräte-Fassung auf dem FM-1 getestet
 2. Rückmeldung zum Klang: zu zahm, zu wild oder richtig?
 3. Erledigt am 1. Januar 2027: Änderungen aus LOOM-8 bis abd6a6f übernommen (38 Commits)
-4. Erledigt am 1. Januar 2027: Drift-Einstellung und letzter Stand bleiben nach dem Ausschalten erhalten (noch nicht auf
-   dem FM-1 getestet)
-5. Anschlagstärke vom FM-1 an die Browser-Version übertragen
-6. Bedienung und Display vereinfachen
-7. Presets für Analog-Chords mit Echo und Wavetable-Flächen
-8. Browser-Tests (simulierter FM-1) ins Repo übernehmen
+4. Erledigt am 1. Januar 2027: Drift-Einstellung und letzter Stand bleiben nach dem Ausschalten erhalten (auf
+   dem FM-1 aufgespielt, dort noch nicht bestätigt)
+5. Bedienung und Display vereinfachen
+6. Presets für Analog-Chords mit Echo und Wavetable-Flächen
+7. Browser-Tests ins Repo übernehmen
