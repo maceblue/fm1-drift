@@ -4,7 +4,9 @@ Firmware for the M-VAVE FM-1 whose patterns vary by themselves and stay in key. 
 [LOOM-8](https://github.com/charlesvestal/fm1-loom), a pocket groovebox by Charles Vestal and contributors, and
 adds gentle, harmonic variation to its sequencer.
 
-**[Play Drift in your browser](https://maceblue.github.io/fm1-drift/)** (no FM-1 needed; Chrome or Edge recommended)
+**[Play Drift in your browser](https://maceblue.github.io/fm1-drift/)** (no FM-1 needed; Chrome or Edge recommended).
+The page also has a button to **[install Drift on your FM-1](https://maceblue.github.io/fm1-drift/install/)**; read
+[Status](#status) first.
 
 ## What Drift does
 
@@ -40,8 +42,9 @@ the page and allow MIDI.
 ## Status
 
 - **Browser version**: works, and has been played from a real FM-1.
-- **Firmware for the FM-1**: builds, but **has not run on a real FM-1 yet**, so there is no download. LOOM-8's own web
-  installer installs LOOM-8, without Drift.
+- **Firmware for the FM-1**: builds and passes its tests in a simulator, but **has not run on a real FM-1 yet**. Install
+  it at your own risk, and back up first. The installer can put M-VAVE's firmware back. If the FM-1 no longer starts,
+  [a Mac can recover it over USB](docs/MANUAL.md#recover-an-fm-1-that-wont-start).
 
 ## What comes from LOOM-8
 
@@ -63,6 +66,10 @@ base/tools/setup_toolchain.sh --only zig
 This builds the browser version in `app/build/emu/`. It needs Python 3 with Pillow (with raqm), numpy and fonttools.
 [PROJEKT.md](https://github.com/maceblue/fm1-drift/blob/drift/PROJEKT.md) (in German) has the firmware build, the tests
 and the next steps, and [BUILDING.md](BUILDING.md) is LOOM-8's own guide.
+
+The website is built from `drift` and published by the workflow
+[Website](https://github.com/maceblue/fm1-drift/actions/workflows/browser.yml) (`tools/drift_site.py`). After new work
+on `drift`, start it there with **Run workflow**.
 
 ## License
 
