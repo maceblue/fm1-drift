@@ -145,7 +145,7 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
 | Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.572 B, Arbeitsspeicher wie 0.90); am 1. Januar 2027 von 0.90 aus aufgespielt, startet, Projekte und Klänge erhalten; von Marcus bestätigt |
-| Geräte-Fassung drift-0.2 (Bedienfeld für den Browser) | gebaut (563.748 B, Arbeitsspeicher 484.000 B), im Simulator geprüft; noch nicht auf dem FM-1 |
+| Geräte-Fassung drift-0.2 (Bedienfeld für den Browser) | gebaut (563.748 B, Arbeitsspeicher 484.000 B), im Simulator geprüft; am 1. Januar 2027 von 0.1 aus aufgespielt, startet, Projekte und Klänge erhalten; Verbindung mit dem Browser am echten Gerät noch nicht bestätigt |
 | Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zur Originalfirmware |
 
 ## Arbeitsregeln
