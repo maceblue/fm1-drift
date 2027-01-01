@@ -19,8 +19,8 @@ from pathlib import Path
 REPO = "https://github.com/maceblue/fm1-drift"
 LOOM = "https://github.com/charlesvestal/fm1-loom"
 MANUAL_RECOVER = "../manual/#recover-an-fm-1-that-wont-start"
-TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Bei Drift 0.1 passen dort Ton, Display und Bedienung. "
-         "Bisher ist es auf einem Gerät ausprobiert: Installiere es auf eigene Gefahr und mach vorher ein Backup.")
+TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Ton, Display und Bedienung passen dort. Neu in Drift 0.2 ist "
+         "die Verbindung mit dem Browser, sie ist bisher nur im Simulator geprüft. Drift ist auf einem Gerät ausprobiert: Installiere es auf eigene Gefahr und mach vorher ein Backup.")
 LOGO = Path(__file__).resolve().parents[1] / "docs" / "drift"     # logo.svg, icon.svg: the start animation's threads
 
 BUTTON = f"""<section class="drift-install" aria-labelledby="drift-install-h">
@@ -179,7 +179,8 @@ def main(drift, version, out):
                 'Groovebox für den M-VAVE FM-1, hier direkt im Browser. <a href="#drift">So benutzt du Drift</a></p>\n</header>\n' + BUTTON)
     page = swap(page, "</head>", BUTTON_CSS + "</head>")
     f.write_text(page, encoding="utf-8")
-    lost = german({"emu": f, "emu/app_own.js": out / "emu" / "app_own.js", "emu/parts/backup.js": out / "emu" / "parts" / "backup.js",
+    lost = german({"emu": f, "emu/app_own.js": out / "emu" / "app_own.js", "emu/fm1_link.js": out / "emu" / "fm1_link.js",
+                   "emu/parts/backup.js": out / "emu" / "parts" / "backup.js",
                    **{p: out / p / "index.html" for p in ("install", "backup", "samples", "presets", "export")}})
     page = f.read_text(encoding="utf-8")
     page = swap(page, 'href="#drift"', 'href="../#drift"')         # (<base>: an anchor alone would lead to emu/)
