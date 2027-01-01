@@ -52,6 +52,14 @@ Stand: 1. Januar 2027. Diese Datei zuerst lesen, wenn eine neue Unterhaltung ode
 zusammen, darunter „by mace“. Dauert 3 Sekunden; jede Taste und jeder Regler beendet sie sofort. Der Start wird nicht
 verzögert. Im Simulator läuft sie nur auf den Befehl `bootanim` (Test: `tests/scenarios/bootanim.xy`).
 
+**Weitermachen, wo man war** (`app/project.c`: KEEP, `app/ui.c`: `where_back`, `autosave`)
+- Mit jedem Projekt gespeichert: Drift je Spur (Stärke, Wechsel, welche Variation), dazu Seite, Takt, Spur und Szene.
+- LOOM-8 speichert Änderungen von selbst 3 Sekunden nach dem Stoppen, wenn es still ist. Wurde nur die Seite oder Spur
+  gewechselt, speichert Drift das nach 10 Sekunden Ruhe (seltener, weil jedes Mal der Flash beschrieben wird).
+- Während der Wiedergabe wird nicht gespeichert, das würde den Ton unterbrechen. Mit AUTOSAVE off zählt nur SAVE.
+- Das Projektformat bleibt 40: Die Werte liegen hinter der Marke `DRF1` im ungenutzten Drum-Kit der WEAVE-Spur. Ältere
+  Projekte laden wie bisher (Drift aus), und LOOM-8 kann Drift-Projekte weiter öffnen. Test: `tests/scenarios/keepplace.xy`.
+
 **FM-1 als Bedienfeld der Browser-Version** (`app/web/emu/app.js`)
 - Mit der Firmware [RemoteFM1](https://github.com/Quixotic7/RemoteFM1): alle Tasten, Drehregler und MASTER, Bild und
   Lichter zurück zum Gerät. Ton kommt aus dem Computer.
@@ -122,6 +130,7 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Bedienung über den echten FM-1 | von Marcus bestätigt |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
+| Geräte-Fassung 0.91 (letzter Stand bleibt erhalten) | gebaut (562.568 B, Arbeitsspeicher wie 0.90), im Simulator geprüft, noch nicht auf dem FM-1 |
 | Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zu RemoteFM1 |
 
 ## Arbeitsregeln
@@ -138,7 +147,8 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 1. Erledigt am 1. Januar 2027: Geräte-Fassung auf dem FM-1 getestet
 2. Rückmeldung zum Klang: zu zahm, zu wild oder richtig?
 3. Erledigt am 1. Januar 2027: Änderungen aus LOOM-8 bis abd6a6f übernommen (38 Commits)
-4. Drift-Einstellung mit dem Projekt speichern (geht bisher beim Ausschalten verloren)
+4. Erledigt am 1. Januar 2027: Drift-Einstellung und letzter Stand bleiben nach dem Ausschalten erhalten (noch nicht auf
+   dem FM-1 getestet)
 5. Anschlagstärke vom FM-1 an die Browser-Version übertragen
 6. Bedienung und Display vereinfachen
 7. Presets für Analog-Chords mit Echo und Wavetable-Flächen

@@ -1315,6 +1315,8 @@ Its rate goes down to one sweep in 16 bars, and it starts over each time you pre
 
 LOOM-8 saves by itself a few seconds after you stop. It waits until it's quiet, because saving would interrupt the sound. To save right away, press **SAVE**.
 
+When you turn the FM-1 on, it opens the project you used last, on the page, track and scene you left it on. A change of page or track alone is saved about ten seconds after your last touch. Before you turn the FM-1 off, stop the music and wait until "unsaved" is gone: what you changed since the last save is lost otherwise.
+
 ### Projects
 
 You have three projects. To see them, press **GLO**, press **SEL** and choose PROJECTS. Choose one to load it, or choose an empty one to start something new there. Stop the music first.

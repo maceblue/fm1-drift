@@ -5337,6 +5337,7 @@ static void list_change_do(int32_t e)
                 seq.drift[trk] = (uint8_t)clampi(seq.drift[trk] + 10 * d, 0, 100);
             else
                 seq.drift_every[trk] = (uint8_t)clampi(seq.drift_every[trk] + d, 0, DRIFT_HOLD);
+            mark_dirty();                        /* (saved with the project: project.c project_keep) */
         }
         break;
     case A_ROTATE: case A_SHIFT: {               /* how far: never 0 (left / down past 1 goes to -1) */
@@ -6441,6 +6442,7 @@ static void after_load(void)
     ui.lockpg = 0;
     ui.chordmode = 0;
     ui.bar = 0;
+    project_keep();                              /* (where it is now: only a move from here is saved by itself) */
 }
 #if LOOM_CARD
 /* a project just opened (or the FM-1 started) whose slice starts are not in the flash yet: the header says so until they
@@ -7057,15 +7059,17 @@ static void action_run(int a)
         break;
     }
     case A_DRIFT_NEW:
-        if (trk < NTRK)
+        if (trk < NTRK) {
             seq.drift_seed[trk] = seq.drift_seed[trk] * 1664525u + 1013904223u + plat_ms();
+            mark_dirty();
+        }
         say("NEW DRIFT", 0);
         break;
     case A_DRIFT_KEEP:
         mv_end();                                /* (a stage of its own: HOME + REC brings the pattern back) */
         undo_pat(trk, cur_pat(trk), 0);
-        if (seq_drift_keep(&seq, trk))
-            mark_dirty();
+        seq_drift_keep(&seq, trk);
+        mark_dirty();                            /* (no step changed: DRIFT is off all the same) */
         say("DRIFT KEPT", 0);
         break;
     case A_SHIFT: {
@@ -8586,6 +8590,27 @@ static void speak_dump(void)
 }
 #endif
 
+void ui_where(uint8_t *at)
+{
+    at[0] = ui.page;
+    at[1] = ui.bar;
+    at[2] = proj.trk_sel;
+    at[3] = seq.scene;
+}
+/* power-on: the page and the bar the project was left on (the track and the scene are the project's own). A page this
+ * track has not (or another version's number), the throws' and the empty FX page, which need the page they came from:
+ * Steps */
+static void where_back(void)
+{
+    uint8_t at[4];
+    if (project_kept_at(at)) {
+        if (at[0] < NPAGES && at[0] != P_THROWS && at[0] != P_NOFX && (at[0] == P_MOD) == mod_sel() && grp_index(at[0]) >= 0)
+            ui.page = at[0];
+        if (is_seqt(sel_trk()) && at[1] * 16 < tp_len(tpat(sel_trk())))
+            ui.bar = ui.bar_want = at[1];
+    }
+    project_keep();
+}
 void ui_init(void)
 {
     const bands_t *bd = ui.bd ? ui.bd : &BANDS[0];
@@ -8630,23 +8655,37 @@ void ui_init(void)
         proj.rsv[1] = (uint8_t)(THEME_SET | (uint32_t)atoi(getenv("LOOM_THEME")) % NTHEMES);
     theme = THEME_OF_PROJ();
 #endif
+    where_back();
     lcd_fill(0, 0, 240, 240, K_BG);
 }
 
 /* autosave: a change is saved AUTOSAVE_MS after the last touch, when stopped and silent (a flash write cuts the
  * audio: no voice sounding, the output under -60 dB for about half a second, tails and echoes gone), not recording,
- * nothing asked or typed, and the project has a slot; quietly ("unsaved" goes) */
+ * nothing asked or typed, and the project has a slot; quietly ("unsaved" goes). Nothing changed but where the FM-1 is
+ * (another page, bar, track or scene): the settings alone, WHERE_MS after the last touch (rarer: each is a flash write) */
 #define AUTOSAVE_MS 3000u
+#define WHERE_MS 10000u
 #define AUTOSAVE_QUIET 90u                       /* blocks of quiet (256 samples: about 0.5 s) */
 static void autosave(void)
 {
-    if (!ui.dirty || (proj.rsv[2] & AUTOSAVE_OFF) || proj_slot >= NPROJ || playing() || seq.rec || seq.rec_wait || ui.ask || lst.open ||
-        ui.btn || ui.keys || plat_ms() - ui.act_t < AUTOSAVE_MS || eng_voices || eng_quiet < AUTOSAVE_QUIET)
+    const int moved = !ui.dirty && project_moved();
+    if ((!ui.dirty && !moved) || (proj.rsv[2] & AUTOSAVE_OFF) || proj_slot >= NPROJ || playing() || seq.rec || seq.rec_wait || ui.ask || lst.open ||
+        ui.btn || ui.keys || plat_ms() - ui.act_t < (moved ? WHERE_MS : AUTOSAVE_MS) || eng_voices || eng_quiet < AUTOSAVE_QUIET)
         return;
 #if LOOM_CARD
     if (card_streaming())                        /* (the card build: not while a card sample sounds) */
         return;
 #endif
+    if (moved) {
+        if (plat_ms() - sp_in_t < WHERE_MS || !project_exists(proj_slot))   /* (an encoder turned: no touch. Never the
+                                                  * settings of a project without its patterns) */
+            return;
+        proj.scene = seq.scene;
+        project_keep();
+        if (project_touch(proj_slot))
+            ui.act_t = plat_ms();
+        return;
+    }
     if (project_save(proj_slot) == 0)
         ui.dirty = 0;
     else
