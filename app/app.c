@@ -728,8 +728,11 @@ static void usb_host_poll(void)
     }
 }
 #endif
+static int rm_frame(void);                         /* (remote.c) */
 void app_frame(void)
 {
+    if (rm_frame())
+        return;
 #if LOOM_CARD
     {   /* a card stream short of frames: no drawing (the screen shares the card's bus), the input still read, for
          * CS_SCREEN_OFF_MS at most */
@@ -790,6 +793,8 @@ void app_frame(void)
 }
 void app_input_only(void)
 {
+    if (rm_frame())
+        return;
     ui_input_only();
 }
 void app_say(const char *a, const char *b) { ui_say(a, b); }

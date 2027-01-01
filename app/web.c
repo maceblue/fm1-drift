@@ -37,6 +37,17 @@ WEB_EXPORT int loom_x_open(int slot)             /* slot's song slots, -1 empty 
     x_settle();
     return r;
 }
+/* the page with a real FM-1 connected (app/web/emu/link.js): a slot opened as GLO's list opens it (1 done, 0 empty); a new
+ * project in the first free slot */
+WEB_EXPORT int loom_x_load(int slot)
+{
+    if (slot < 0 || slot >= NPROJ || !project_exists(slot))
+        return 0;
+    ui.ask_arg = (uint8_t)slot;
+    do_load_proj();
+    return 1;
+}
+WEB_EXPORT void loom_x_fresh(void) { do_new_proj(); }
 WEB_EXPORT uint32_t loom_x_scenes(void) { return loom_render_scenes(); }
 WEB_EXPORT int loom_x_start(int scene, int loops)   /* scene < 0: the song; its bars */
 {

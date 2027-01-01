@@ -123,6 +123,7 @@ if have_web; then   # the browser build, when it can be built
     run emu sh -c "sh build.sh --web >/dev/null && node tests/host/emu_test.mjs $B/emu/app.wasm"
     # fm1-base's page with LOOM-8's bits, its worklet with the part resample (in time at 48 kHz)
     run emu-page node tests/host/emu_page_test.mjs $B/emu
+    run link-page node tests/host/link_page.mjs $B/emu - build/gen/user_bank.bin   # (a real FM-1 connected; Chromium)
 else
     echo "  skip emu (no zig or node)"
 fi

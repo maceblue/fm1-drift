@@ -55,6 +55,7 @@
  *                                       and saved (project.c kit_put). rc as USER_PUT's; 5 not a kit
  *   USER_GET   32 slot               -> slot, rc, fmt2, data    user preset slot as saved (packed); rc 1 none there
  *   KIT_GET    33 slot               -> slot, rc, fmt2, data    user kit slot the same (the presets page's export)
+ *   48 .. 51 are remote.c's: the FM-1 as the browser version's panel
  *   KIT_NAMES  34                    -> NUSER_KITS, then their names (0-terminated; "" an empty kit)
  * rc: 0 ok, 1 size / offset, 2 erase, 3 write, 4 not begun (the bank is live), 5 header, 6 CRC, 7 no samples,
  * 8 an update record's mark ("AT" at 0xF06 of a sector in PLAT_XDATA1: the loader would erase it).
@@ -234,6 +235,7 @@ static uint32_t sb_page(uint32_t off, uint32_t len)
     return sb_write(off, sb_buf, len) ? 3u : 0u;
 }
 
+#include "remote.c"                                   /* the FM-1 as the browser version's panel: commands 48 .. 51 */
 /* a frame (between F0 and F7): 1 = ours, answered */
 static int smp_frame(const uint8_t *p, uint32_t n)
 {
@@ -698,7 +700,8 @@ static int smp_frame(const uint8_t *p, uint32_t n)
         break;
 #endif
     default:
-        return 0;                                    /* not ours */
+        if (!rm_command(cmd, a, na))
+            return 0;                                /* not ours */
     }
     rp_end();
     return 1;
