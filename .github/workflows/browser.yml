@@ -7,9 +7,9 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/browser.yml, tools/drift_site.py]
+    paths: [.github/workflows/browser.yml, tools/drift_site.py, "docs/drift/**"]
   pull_request:
-    paths: [.github/workflows/browser.yml, tools/drift_site.py]
+    paths: [.github/workflows/browser.yml, tools/drift_site.py, "docs/drift/**"]
   workflow_dispatch:
 
 permissions:

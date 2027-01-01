@@ -1,3 +1,5 @@
+<a href="https://maceblue.github.io/fm1-drift/"><img src="docs/drift/logo.svg" alt="Drift by mace" width="460"></a>
+
 # FM-1 Drift
 
 Firmware for the M-VAVE FM-1 whose patterns vary by themselves and stay in key. Drift is built on
@@ -42,9 +44,12 @@ the page and allow MIDI.
 ## Status
 
 - **Browser version**: works, and has been played from a real FM-1.
-- **Firmware for the FM-1**: builds and passes its tests in a simulator, but **has not run on a real FM-1 yet**. Install
-  it at your own risk, and back up first. The installer can put M-VAVE's firmware back. If the FM-1 no longer starts,
-  [a Mac can recover it over USB](docs/MANUAL.md#recover-an-fm-1-that-wont-start).
+- **Firmware for the FM-1**: runs on a real FM-1. Drift 0.90 was installed over RemoteFM1 0.4.1 with the command-line
+  installer (`base/tools/fm1_install.py`); it plays without crackles, and its knobs and keys work. It has been tried on
+  one FM-1 so far. Not tried there yet: the web installer, Bluetooth, USB audio, and playing for hours.
+
+Install it at your own risk, and back up first. The installer can put M-VAVE's firmware back. If the FM-1 no longer
+starts, [a Mac can recover it over USB](docs/MANUAL.md#recover-an-fm-1-that-wont-start).
 
 ## What comes from LOOM-8
 

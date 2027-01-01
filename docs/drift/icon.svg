@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- SPDX-License-Identifier: MPL-2.0. Drift's icon: threads of its logo -->
+<rect width="64" height="64" rx="14" fill="#000"/>
+<g fill="none" stroke-width="4.5" stroke-linecap="round">
+<path stroke="#ff5dac" d="M8 25.9L12 28.3L16 29.0L20 28.0L24 25.4L28 21.7L32 17.4L36 13.1L40 9.7L44 7.5L48 7.0L52 8.3L56 11.1"/>
+<path stroke="#29cec5" d="M8 35.8L12 34.2L16 31.1L20 27.1L24 22.7L28 18.7L32 15.7L36 14.1L40 14.3L44 16.2L48 19.4L52 23.5L56 27.9"/>
+<path stroke="#f6ca39" d="M8 36.7L12 32.5L16 28.1L20 24.4L24 21.9L28 21.0L32 21.8L36 24.2L40 27.9L44 32.2L48 36.5L52 40.0L56 42.3"/>
+<path stroke="#6a99ff" d="M8 33.6L12 30.3L16 28.4L20 28.1L24 29.6L28 32.5L32 36.5L36 40.8L40 44.9L44 48.1L48 49.8L52 49.8L56 48.1"/>
+<path stroke="#b489ff" d="M8 35.1L12 35.5L16 37.5L20 40.9L24 45.1L28 49.4L32 53.2L36 55.9L40 57.0L44 56.3L48 54.1L52 50.5L56 46.3"/>
+</g>
+</svg>
