@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MPL-2.0
+# The browser version of Drift (README.md), built from the branch drift and published on GitHub Pages:
+# https://maceblue.github.io/fm1-drift/. Settings > Pages > Source must be "GitHub Actions".
+# After new work on drift: Actions > Browser version > Run workflow.
+name: Browser version
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/browser.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-version
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: drift
+          submodules: recursive
+      - name: Build the browser version
+        run: |
+          set -euo pipefail
+          # the fonts' OpenType features (base/tools/gen_font.py): Pillow's raqm, which loads the system's FriBiDi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libfribidi0
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet Pillow numpy fonttools
+          export PYTHON="$RUNNER_TEMP/venv/bin/python"
+          "$PYTHON" -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm'"
+          base/tools/setup_toolchain.sh --only zig
+          ./build.sh --web
+          # only what the page loads, not the build's own folders
+          mkdir site
+          cp -r app/build/emu/*.html app/build/emu/*.js app/build/emu/*.wasm app/build/emu/parts site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
