@@ -36,17 +36,11 @@ Drück **SEQ**, dann **SEL**. Drift steht ganz oben in der Liste: **SELECT** wä
 Die Drift-Einstellung wird mit dem Projekt gespeichert. Nach dem Einschalten bist du wieder da, wo du aufgehört hast:
 dieselbe Seite, Spur und Szene.
 
-### Dein FM-1 als Bedienfeld der Browser-Version
-
-Läuft auf dem FM-1 die Firmware [RemoteFM1](https://github.com/Quixotic7/RemoteFM1), spielst du die Browser-Version mit
-seinen Tasten, Knöpfen und Reglern, und sein Display und seine Lichter gehen mit. Der Ton kommt aus dem Computer. Drück
-auf der Seite **FM-1 verbinden** und erlaube MIDI.
-
 ## Status
 
-- **Browser-Version**: funktioniert und wurde auch schon von einem echten FM-1 aus gespielt.
+- **Browser-Version**: funktioniert, gespielt wird mit Maus, Touch oder Tastatur.
 - **Firmware für den FM-1**: läuft auf einem echten FM-1. Die Fassung vor 0.1 wurde dort mit dem Installationsprogramm für
-  die Kommandozeile (`base/tools/fm1_install.py`) über RemoteFM1 0.4.1 aufgespielt. Sie spielt ohne Knackser, Regler und
+  die Kommandozeile (`base/tools/fm1_install.py`) aufgespielt. Sie spielt ohne Knackser, Regler und
   Tasten funktionieren. Version 0.1 ist bisher nur im Simulator geprüft. Auf dem Gerät noch nicht getestet: der
   Web-Installer, Bluetooth, USB-Audio und stundenlanges Spielen.
 
