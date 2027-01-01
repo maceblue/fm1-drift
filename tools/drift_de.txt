@@ -1,0 +1,1848 @@
+# Drift's website in German (tools/drift_site.py): the English text as it is in the page's source, "=>", the German.
+# Spaces and line breaks in the English match any. "@ PAGE ..." starts the texts of those pages. A text that is no longer in
+# a page is named as a warning, and the page shows LOOM-8's English one there.
+@ emu
+<title>LOOM-8 in the browser</title>
+=>
+<title>Drift: Groovebox für den FM-1, im Browser spielen</title>
+--
+Play LOOM-8, a pocket groovebox firmware for the M-VAVE FM-1, in your browser: the same code the FM-1 runs.
+=>
+Drift ist eine Groovebox-Firmware für den M-VAVE FM-1, deren Patterns sich von selbst verändern. Hier spielst du sie im Browser.
+--
+<h2 class="sr">The FM-1</h2>
+=>
+<h2 class="sr">Der FM-1</h2>
+--
+Turn your phone sideways for bigger controls.
+=>
+Dreh dein Handy quer, dann werden die Regler größer.
+--
+The FM-1's screen. Its text is read out: see Screen Reader, below the panel
+=>
+Das Display des FM-1. Sein Text wird vorgelesen: siehe Screenreader unter dem Gerät
+--
+aria-label="The FM-1's panel"
+=>
+aria-label="Das Bedienfeld des FM-1"
+--
+>Switch on</button>
+=>
+>Einschalten</button>
+--
+Tab moves through the knobs, the buttons, the black keys and the white keys. Arrow keys turn a knob, Page Up and Page Down faster. Space or Enter holds a button or key down while you hold it; Shift and Enter keeps it down until you press it again (with a mouse: Shift-click or right-click).
+=>
+Mit Tab gehst du durch Regler, Knöpfe, schwarze und weiße Tasten. Die Pfeiltasten drehen einen Regler, Bild auf und Bild ab drehen schneller. Leertaste oder Enter hält einen Knopf oder eine Taste gedrückt, solange du sie hältst. Umschalt und Enter hält sie fest, bis du sie noch einmal drückst (mit der Maus: Umschalt-Klick oder Rechtsklick).
+--
+Off. Sound starts when you switch it on.
+=>
+Aus. Der Ton startet beim Einschalten.
+--
+aria-pressed="false">Mute</button>
+=>
+aria-pressed="false">Stumm</button>
+--
+checked> Keyboard shortcuts</label>
+=>
+checked> Tastenkürzel</label>
+--
+>Copy session</button>
+=>
+>Sitzung kopieren</button>
+--
+Copy what you played as a script for the simulator, to report a problem
+=>
+Kopiert, was du gespielt hast, als Skript für den Simulator, um ein Problem zu melden
+--
+>Factory reset</button>
+=>
+>Werkseinstellungen</button>
+--
+Forget what was saved and start again from the factory settings
+=>
+Löscht alles Gespeicherte und startet mit den Werkseinstellungen
+--
+<h2>Screen Reader</h2>
+=>
+<h2>Screenreader</h2>
+--
+<legend>Output</legend>
+=>
+<legend>Ausgabe</legend>
+--
+checked> System screen reader</label>
+=>
+checked> Screenreader des Systems</label>
+--
+value="voice"> Built-in voice</label>
+=>
+value="voice"> Eingebaute Stimme</label>
+--
+value="off"> Off</label>
+=>
+value="off"> Aus</label>
+--
+>Read whole screen</button>
+=>
+>Ganzes Display vorlesen</button>
+--
+>Repeat last</button>
+=>
+>Letztes wiederholen</button>
+--
+<div> <h2>Buttons</h2> <ul>
+=>
+<div>
+    <h2 id="drift">Drift benutzen</h2>
+    <ul>
+      <li>Drück <b>SEQ</b>, dann <b>SEL</b>: Drift steht ganz oben in der Liste. <b>SELECT</b> wählt die Zeile, <b>ALGORITHM</b> ändert den Wert.</li>
+      <li><b>DRIFT</b>: wie stark sich die Spur verändert, von aus bis 100 %.</li>
+      <li><b>NEW DRIFT EVERY</b>: wie oft eine neue Variation kommt, alle 1, 2, 4 oder 8 Durchläufe oder nie.</li>
+      <li><b>NEW DRIFT NOW</b>: sofort eine neue Variation.</li>
+      <li><b>KEEP DRIFT</b>: schreibt die Variation fest ins Pattern. <b>HOME</b> + <b>REC</b> macht das rückgängig.</li>
+    </ul>
+    <p>Drift geht immer von den Noten aus, die du geschrieben hast. Melodien bleiben in der Tonart, Kick, Snare und Clap bleiben, wie sie sind.</p>
+  </div>
+  <div>
+    <h2>Knöpfe</h2>
+    <ul>
+--
+the steps: on a drum track, a black key picks the sound and the white keys are steps 1–16.
+=>
+die Schritte: Auf einer Drum-Spur wählt eine schwarze Taste den Sound, die weißen Tasten sind die Schritte 1–16.
+--
+<b>SEQ</b> held, play notes, let go, then press steps: the notes go on them.
+=>
+<b>SEQ</b> halten, Noten spielen, loslassen, dann Schritte drücken: Die Noten landen darauf.
+--
+held is the shift key: a step for its tricks, a key for a throw, <b>REC</b> undo, <b>PLAY</b> redo.
+=>
+gehalten ist die Umschalttaste: mit einem Schritt für seine Tricks, mit einer Taste für einen Throw (kurzer Effekt), mit <b>REC</b> rückgängig, mit <b>PLAY</b> wiederholen.
+--
+the sound, <b>ENV</b> envelope and filter, <b>FX</b> sends, <b>LFO</b>, <b>ARP</b> players, <b>GLO</b> mix and master.
+=>
+der Sound, <b>ENV</b> Hüllkurve und Filter, <b>FX</b> Effekte, <b>LFO</b>, <b>ARP</b> Player, <b>GLO</b> Mix und Master.
+--
+start / stop. <b>REC</b> held while playing records; stopped, a tap starts step record.
+=>
+Start / Stopp. <b>REC</b> halten, während es läuft, nimmt auf. Im Stopp startet ein Tippen die Aufnahme Schritt für Schritt.
+--
+the page's list: copy, paste, weave, presets.
+=>
+die Liste der Seite: kopieren, einfügen, Weave, Presets.
+--
+the page, <b>ALGORITHM</b> the track, <b>PRESETS</b> the next sound, <b>KNOB 1–4</b> the values on the screen. <b>SAVE</b> saves.
+=>
+die Seite, <b>ALGORITHM</b> die Spur, <b>PRESETS</b> der nächste Sound, <b>KNOB 1–4</b> die Werte auf dem Display. <b>SAVE</b> speichert.
+--
+<h2>Mouse and touch</h2>
+=>
+<h2>Maus und Touch</h2>
+--
+Drag a knob up or down, or use the scroll wheel over it.
+=>
+Zieh einen Regler nach oben oder unten, oder dreh das Mausrad darüber.
+--
+Click or touch buttons and keys. Several fingers at once work on a touch screen.
+=>
+Klick oder tipp auf Knöpfe und Tasten. Auf einem Touchscreen gehen mehrere Finger gleichzeitig.
+--
+Combinations with a mouse: <kbd>Shift</kbd>-click (or right-click) a button or key to hold it down, click again to let go. A step held this way takes its locks from the knobs.
+=>
+Kombinationen mit der Maus: <kbd>Umschalt</kbd>-Klick (oder Rechtsklick) hält einen Knopf oder eine Taste fest, ein weiterer Klick lässt los. Ein so gehaltener Schritt übernimmt die Werte der Regler als Locks.
+--
+<h2>Keyboard</h2>
+=>
+<h2>Tastatur</h2>
+--
+White keys 1–8:
+=>
+Weiße Tasten 1–8:
+--
+Black keys 1–11:
+=>
+Schwarze Tasten 1–11:
+--
+Hold <kbd>Esc</kbd> for HOME (the shift key), <kbd>/</kbd> for SEQ (held: play the notes a step will take).
+=>
+<kbd>Esc</kbd> halten für HOME (die Umschalttaste), <kbd>/</kbd> für SEQ (gehalten: die Noten für einen Schritt spielen).
+--
+<kbd>↓</kbd> turn SELECT.
+=>
+<kbd>↓</kbd> drehen SELECT.
+--
+moves through the knobs, buttons and keys; there <kbd>Space</kbd> or <kbd>Enter</kbd> presses the one you are on, and the arrow keys turn a knob.
+=>
+geht durch Regler, Knöpfe und Tasten. <kbd>Leertaste</kbd> oder <kbd>Enter</kbd> drückt das gewählte Element, die Pfeiltasten drehen einen Regler.
+--
+<kbd>Space</kbd> PLAY
+=>
+<kbd>Leertaste</kbd> PLAY
+--
+<h2>Saving</h2>
+=>
+<h2>Speichern</h2>
+--
+SAVE keeps your projects in this browser, as the FM-1 keeps them in its memory. Factory reset forgets them. It is the firmware, not a recording: what you hear is LOOM-8 running, at the FM-1's 44.1 kHz. The idea of running FM-1 firmware in the browser comes from <a href="https://www.groove-os.com/">Groove OS</a>'s emulator.
+=>
+SAVE speichert deine Projekte in diesem Browser, so wie der FM-1 sie in seinem Speicher behält. „Werkseinstellungen“ löscht sie. Du hörst keine Aufnahme, sondern die echte Firmware mit den 44,1 kHz des FM-1. Die Idee, FM-1-Firmware im Browser laufen zu lassen, stammt vom Emulator von <a href="https://www.groove-os.com/">Groove OS</a>.
+--
+"OCT minus"
+=>
+"OCT minus"
+--
+`Black key ${k + 1}`
+=>
+`Schwarze Taste ${k + 1}`
+--
+`White key ${i + 1}`
+=>
+`Weiße Taste ${i + 1}`
+--
+"Turn it with the arrow keys, Page Up and Page Down for big steps"
+=>
+"Mit den Pfeiltasten drehen, Bild auf und Bild ab für große Schritte"
+--
+"Select and copy below"
+=>
+"Unten markieren und kopieren"
+--
+"Copied"
+=>
+"Kopiert"
+--
+"Copy session"
+=>
+"Sitzung kopieren"
+--
+"The built-in voice could not start in this browser. Choose System screen reader."
+=>
+"Die eingebaute Stimme startet in diesem Browser nicht. Wähl den Screenreader des Systems."
+--
+"Starting…"
+=>
+"Startet…"
+--
+`LOOM-8 uses ${m.load}% of this computer's time`
+=>
+`Drift braucht ${m.load} % der Rechenzeit`
+--
+`On (the browser runs audio at ${ac.sampleRate} Hz).`
+=>
+`An (der Browser spielt mit ${ac.sampleRate} Hz).`
+--
+"On."
+=>
+"An."
+--
+"Could not start: "
+=>
+"Start fehlgeschlagen: "
+--
+". Chrome, Edge, Firefox and Safari should all work."
+=>
+". Mit Chrome, Edge, Firefox und Safari sollte es gehen."
+--
+"Press again to forget everything"
+=>
+"Noch einmal drücken, um alles zu löschen"
+@ emu/app_own.js
+"Sends and effects"
+=>
+"Effekte"
+--
+"The page's list: copy, paste, weave, presets"
+=>
+"Die Liste der Seite: kopieren, einfügen, Weave, Presets"
+--
+"Envelope and filter"
+=>
+"Hüllkurve und Filter"
+--
+"The sound"
+=>
+"Der Sound"
+--
+"Mix, master and setup"
+=>
+"Mix, Master und Einstellungen"
+--
+"Arrange; held, the shift key"
+=>
+"Arrangieren; gehalten die Umschalttaste"
+--
+"Players: arp, strum, hold"
+=>
+"Player: Arp, Strum, Hold"
+--
+"Steps; held, play the notes a step takes"
+=>
+"Schritte; gehalten die Noten für einen Schritt spielen"
+--
+"Start / stop"
+=>
+"Start / Stopp"
+--
+"Held: record; stopped, a tap: step record"
+=>
+"Gehalten: aufnehmen; im Stopp antippen: Schritt für Schritt aufnehmen"
+--
+"An octave down"
+=>
+"Eine Oktave tiefer"
+--
+"An octave up"
+=>
+"Eine Oktave höher"
+--
+"Next sound"
+=>
+"Nächster Sound"
+--
+"The FM-1's MIDI port"
+=>
+"Der MIDI-Port des FM-1"
+--
+"Connect FM-1"
+=>
+"FM-1 verbinden"
+--
+`MIDI in: ${names(access.inputs)}. MIDI out: ${names(access.outputs)}.`
+=>
+`MIDI-Eingänge: ${names(access.inputs)}. MIDI-Ausgänge: ${names(access.outputs)}.`
+--
+" (unplugged)"
+=>
+" (ausgesteckt)"
+--
+|| "none"
+=>
+|| "keine"
+--
+${l.output ? "asked " + l.tried + "x" : "no way to answer it"}, ${l.got} messages came,
+=>
+${l.output ? l.tried + "x gefragt" : "kein Ausgang zum Antworten"}, ${l.got} Nachrichten empfangen,
+--
+"FM-1 connected (RemoteFM1): play everything on it, it shows this screen"
+=>
+"FM-1 verbunden (RemoteFM1): Spiel alles am Gerät, es zeigt dieses Display"
+--
+"RemoteFM1 found: starting…"
+=>
+"RemoteFM1 gefunden, startet…"
+--
+"Another program took the FM-1 over. Press Connect FM-1 to take it back."
+=>
+"Ein anderes Programm hat den FM-1 übernommen. Drück „FM-1 verbinden“, um ihn zurückzuholen."
+--
+"FM-1 connected: all buttons, keys and knobs"
+=>
+"FM-1 verbunden: alle Knöpfe, Tasten und Regler"
+--
+`"${input.name}" is there, but RemoteFM1 doesn't answer. Is it running on the FM-1, and is every other RemoteFM1 page or app closed?`
+=>
+`„${input.name}“ ist da, aber RemoteFM1 antwortet nicht. Läuft es auf dem FM-1, und sind alle anderen Seiten und Apps mit RemoteFM1 geschlossen?`
+--
+"find it by itself"
+=>
+"automatisch finden"
+--
+"Which of these is the FM-1? Choose it:"
+=>
+"Welches davon ist der FM-1? Wähl ihn aus:"
+--
+"The browser sees no MIDI device. Is the cable a data cable, and the FM-1 switched on?"
+=>
+"Der Browser sieht kein MIDI-Gerät. Ist es ein Datenkabel, und ist der FM-1 eingeschaltet?"
+--
+"Asking…"
+=>
+"Frage an…"
+--
+"This browser has no Web MIDI: open this page in Chrome or Edge."
+=>
+"Dieser Browser kann kein Web-MIDI. Öffne die Seite in Chrome oder Edge."
+--
+"The browser asks whether this page may use MIDI: press Allow (top left)."
+=>
+"Der Browser fragt, ob diese Seite MIDI benutzen darf: Drück oben links auf „Zulassen“."
+--
+"The browser refused MIDI. Allow it in the page's settings (left of the address), then reload."
+=>
+"Der Browser hat MIDI abgelehnt. Erlaube es in den Einstellungen der Seite (links neben der Adresse) und lade neu."
+--
+"The emulator stopped ("
+=>
+"Der Emulator ist stehen geblieben ("
+--
+"). Reload the page."
+=>
+"). Lade die Seite neu."
+@ emu/parts/backup.js
+"This file is too short to be a backup."
+=>
+"Diese Datei ist zu kurz für ein Backup."
+--
+"This backup is cut short."
+=>
+"Dieses Backup ist abgeschnitten."
+--
+"Restored. The saved data is the backup's now."
+=>
+"Wiederhergestellt. Gespeichert ist jetzt der Stand aus dem Backup."
+--
+`${name} is playing: stop it first, then load the backup.`
+=>
+`Drift spielt gerade. Stopp es zuerst und lade dann das Backup.`
+--
+`That file is not a ${name} backup of this version. Nothing was changed.`
+=>
+`Diese Datei ist kein Backup für diese Version. Nichts wurde geändert.`
+--
+"That backup is damaged. Nothing was changed."
+=>
+"Dieses Backup ist beschädigt. Nichts wurde geändert."
+--
+"Save backup"
+=>
+"Backup speichern"
+--
+"The saved data to a backup file, as the backup page makes it"
+=>
+"Speichert alles in eine Backup-Datei, wie die Backup-Seite"
+--
+"Load backup…"
+=>
+"Backup laden…"
+--
+"Put a backup back (from this emulator or an FM-1)"
+=>
+"Spielt ein Backup zurück (von hier oder von einem FM-1)"
+--
+`Replace everything ${info.name} saved with the backup in ${f.name}?`
+=>
+`Alles Gespeicherte durch das Backup aus ${f.name} ersetzen?`
+--
+` ${info.name} was playing, so what it had not saved yet is not in it.`
+=>
+` Drift hat gerade gespielt. Was noch nicht gespeichert war, fehlt im Backup.`
+@ install
+"LOOM-8 is installed, with its sounds."
+=>
+"Drift ist installiert, samt Klängen."
+--
+` ${out.length === breaks.length ? "The breaks" : "Some breaks"} `
+=>
+` ${out.length === breaks.length ? "Die Breaks" : "Einige Breaks"} `
+--
+"the slice presets play aren't in the sample bank, to leave room for your samples: add them from the samples page."
+=>
+"für die Slice-Presets fehlen in der Sample-Bank, damit Platz für deine Samples bleibt. Du kannst sie auf der Seite „Samples“ hinzufügen."
+--
+`Couldn't fetch LOOM-8's sounds (HTTP ${r.status}).`
+=>
+`Die Klänge konnten nicht geladen werden (HTTP ${r.status}).`
+--
+"Reading your samples…"
+=>
+"Lese deine Samples…"
+--
+From 0.19 the sample bank holds 200 KB, 16 KB less than before, to make room for new sounds. Your samples take ${kb(ownBytes)}, so they don't fit beside LOOM-8's own sounds as they are.
+=>
+Die Sample-Bank fasst 200 KB, 16 KB weniger als in älteren LOOM-8-Versionen. Deine Samples brauchen ${kb(ownBytes)} und passen so nicht neben die mitgelieferten Klänge.
+--
+"Make room in the sample bank?"
+=>
+"Platz in der Sample-Bank schaffen?"
+--
+<p>They fit if ${r.changed.map(
+=>
+<p>Es passt, wenn ${r.changed.map(
+--
+${r.changed.length > 1 ? "are" : "is"} stored at ${r.cap / 1000 | 0} kHz: what is above ${r.cap / 2000 | 0} kHz goes. That can't be undone on the FM-1, so keep a backup (or the original files). The rest stays as it is.
+=>
+mit ${r.cap / 1000 | 0} kHz gespeichert ${r.changed.length > 1 ? "werden" : "wird"}. Alles über ${r.cap / 2000 | 0} kHz geht dabei verloren. Das lässt sich auf dem FM-1 nicht rückgängig machen, behalte also ein Backup oder die Originaldateien. Der Rest bleibt, wie er ist.
+--
+If you install without your samples, the bank keeps only LOOM-8's own sounds.
+=>
+Wenn du ohne deine Samples installierst, bleiben nur die mitgelieferten Klänge in der Bank.
+--
+"Make room"
+=>
+"Platz schaffen"
+--
+"Install without my samples"
+=>
+"Ohne meine Samples installieren"
+--
+"Cancel"
+=>
+"Abbrechen"
+--
+"Your samples don't fit"
+=>
+"Deine Samples passen nicht"
+--
+Even at 11 kHz they don't fit. To keep them, cancel, remove some samples on the samples page and install again. If you install now, the bank keeps only LOOM-8's own sounds.
+=>
+Selbst mit 11 kHz passen sie nicht. Um sie zu behalten, brich ab, entferne einige auf der Seite „Samples“ und installiere noch einmal. Wenn du jetzt installierst, bleiben nur die mitgelieferten Klänge in der Bank.
+--
+From 0.8, LOOM-8's own sounds (the kits' drums, the instruments, the sweep and the vinyl: ${kb(setBytes)}) live in the sample bank, after your samples. Your samples take ${kb(ownBytes)}, so they don't fit beside them as they are.
+=>
+Die mitgelieferten Klänge (Drums der Kits, Instrumente, Sweep und Vinyl: ${kb(setBytes)}) liegen in der Sample-Bank hinter deinen Samples. Deine Samples brauchen ${kb(ownBytes)} und passen so nicht daneben.
+--
+"Make room for LOOM-8's sounds?"
+=>
+"Platz für die mitgelieferten Klänge schaffen?"
+--
+Without LOOM-8's sounds, the kits and presets that use them are silent until you add them from the samples page.
+=>
+Ohne diese Klänge bleiben die Kits und Presets, die sie benutzen, stumm, bis du sie auf der Seite „Samples“ hinzufügst.
+--
+"Install without them"
+=>
+"Ohne sie installieren"
+--
+"Not enough room for LOOM-8's sounds"
+=>
+"Zu wenig Platz für die mitgelieferten Klänge"
+--
+Even at 11 kHz they don't fit. You can install now and, on the samples page, remove some samples and then add LOOM-8's sounds. Until then the kits and presets that use them are silent.
+=>
+Selbst mit 11 kHz passen sie nicht. Du kannst jetzt installieren und danach auf der Seite „Samples“ einige Samples entfernen und die Klänge hinzufügen. Bis dahin bleiben die Kits und Presets, die sie benutzen, stumm.
+--
+"This FM-1 runs LOOM-8 SD"
+=>
+"Auf diesem FM-1 läuft LOOM-8 SD"
+--
+Installing the standard LOOM-8 erases what LOOM-8 SD keeps on the FM-1 itself, including the project that is open. The projects and samples on the card stay.
+=>
+Die Installation löscht, was LOOM-8 SD auf dem FM-1 selbst speichert, auch das geöffnete Projekt. Projekte und Samples auf der Karte bleiben.
+--
+Back up on LOOM-8 SD's backup page first. A restore there brings everything back if you return.
+=>
+Sichere zuerst auf der Backup-Seite von LOOM-8 SD. Damit bekommst du alles zurück, falls du wieder wechselst.
+--
+"I backed up, install"
+=>
+"Gesichert, installieren"
+--
+"LOOM-8 is installed. Its own sounds aren't in the sample bank yet: add them from the samples page."
+=>
+"Drift ist installiert. Die mitgelieferten Klänge fehlen noch in der Sample-Bank. Füg sie auf der Seite „Samples“ hinzu."
+--
+"Waiting for LOOM-8 to start…"
+=>
+"Warte, bis Drift startet…"
+--
+"LOOM-8 is installed, but didn't answer for its sounds: add them from the samples page."
+=>
+"Drift ist installiert, hat aber für die Klänge nicht geantwortet. Füg sie auf der Seite „Samples“ hinzu."
+--
+"LOOM-8 is installed. Your samples couldn't be read, so they were left as they are. You can add "
+=>
+"Drift ist installiert. Deine Samples ließen sich nicht lesen und bleiben deshalb, wie sie sind. Die mitgelieferten "
+--
+"LOOM-8's sounds on the samples page."
+=>
+"Klänge kannst du auf der Seite „Samples“ hinzufügen."
+--
+"LOOM-8 stopped answering: add its sounds from the samples page."
+=>
+"Drift antwortet nicht mehr. Füg die Klänge auf der Seite „Samples“ hinzu."
+--
+"Adding LOOM-8's sounds to the sample bank…"
+=>
+"Lade die Klänge in die Sample-Bank…"
+@ backup
+<title>Backup · LOOM-8</title>
+=>
+<title>Backup · Drift</title>
+--
+Save what an FM-1 running LOOM-8 keeps to a file, and load them back later. It works in Chrome or Edge.
+=>
+Sichere die Projekte, Presets und Samples deines FM-1 in eine Datei und spiel sie später zurück. Geht in Chrome und Edge.
+--
+<h1>Back up LOOM-8</h1>
+=>
+<h1>Backup</h1>
+--
+Save what LOOM-8 keeps to a file on this computer, and load them back later. Connect the FM-1 with a USB cable. This page works in Chrome or Edge, and there is nothing to install.
+=>
+Sichere alles, was Drift auf dem FM-1 speichert, in eine Datei auf deinem Computer, und spiel es später zurück. Verbinde den FM-1 per USB-Kabel. Die Seite läuft in Chrome und Edge, du musst nichts installieren.
+--
+Plug the FM-1 running LOOM-8 into this computer with a USB cable.
+=>
+Verbinde den FM-1 per USB-Kabel mit diesem Computer.
+--
+aria-label="Backup progress"
+=>
+aria-label="Fortschritt"
+--
+Is the FM-1 under another name?
+=>
+Heißt der FM-1 hier anders?
+--
+A computer can show an FM-1's port under another device's name (a Mac remembers names by USB socket). This page asks only the ports with an FM-1's usual names by itself. If your FM-1 is in this list, press Try on it.
+=>
+Ein Computer kann den FM-1 unter dem Namen eines anderen Geräts zeigen (ein Mac merkt sich Namen pro USB-Buchse). Von selbst fragt diese Seite nur Ports mit den üblichen Namen. Steht dein FM-1 in dieser Liste, drück dort auf „Testen“.
+--
+<h2 id="bh">Back up</h2>
+=>
+<h2 id="bh">Sichern</h2>
+--
+This saves everything to a <b>.loom8</b> file. That includes the three projects, the user presets and the samples. LOOM-8 can keep playing. If you have changes that aren't saved yet, stop LOOM-8 first so they go in the file too.
+=>
+Speichert alles in eine <b>.loom8</b>-Datei: die drei Projekte, deine Presets und die Samples. Der FM-1 kann dabei weiterspielen. Hast du noch ungespeicherte Änderungen, stopp ihn vorher, damit sie mit in die Datei kommen.
+--
+<label for="savePart">Save</label>
+=>
+<label for="savePart">Sichern:</label>
+--
+class="primary" type="button">Back up</button>
+=>
+class="primary" type="button">Sichern</button>
+--
+<h2 id="rh">Restore</h2>
+=>
+<h2 id="rh">Zurückspielen</h2>
+--
+This puts a backup back on LOOM-8, and it <b>replaces everything</b> there. Stop LOOM-8 first. LOOM-8 checks the whole file before anything changes. Then its screen asks <b>RESTORE FROM USB?</b> Press <kbd>SEL</kbd> on the FM-1 to restore, or <kbd>HOME</kbd> to keep what you have.
+=>
+Spielt ein Backup auf den FM-1 zurück und <b>ersetzt dort alles</b>. Stopp ihn vorher. Er prüft die ganze Datei, bevor sich etwas ändert, und fragt dann auf dem Display <b>RESTORE FROM USB?</b> Drück am FM-1 <kbd>SEL</kbd> zum Zurückspielen oder <kbd>HOME</kbd>, um alles zu lassen, wie es ist.
+--
+Choose a backup&hellip;
+=>
+Backup wählen&hellip;
+--
+type="button" disabled>Restore</button>
+=>
+type="button" disabled>Zurückspielen</button>
+--
+<label for="partFrom">Restore</label>
+=>
+<label for="partFrom">Zurückspielen:</label>
+--
+<label for="partTo">to</label>
+=>
+<label for="partTo">nach</label>
+--
+type="button">Replace everything</button>
+=>
+type="button">Alles ersetzen</button>
+--
+type="button">Cancel</button>
+=>
+type="button">Abbrechen</button>
+--
+A backup doesn't hold the button calibration: it belongs to the FM-1.
+=>
+Die Kalibrierung der Knöpfe ist nicht im Backup, sie gehört zum Gerät.
+--
+The samples go in the file too. A restore sends them after LOOM-8 has said yes on its screen, which takes about 20 seconds more. An older backup has no samples, so a restore from it leaves the samples as they are.
+=>
+Auch die Samples sind in der Datei. Beim Zurückspielen kommen sie nach deiner Bestätigung am FM-1, das dauert rund 20 Sekunden länger. Ältere Backups enthalten keine Samples, dann bleiben die auf dem Gerät, wie sie sind.
+--
+<li>On LOOM-8 SD, your samples are files on the card, so they aren't in the file. A backup holds your three projects, your presets and your kits. To keep your samples too, copy the card's <code>FM1</code> and <code>samples</code> folders to your computer, with a card reader or the m-card's drive mode. If your card is a USB drive, plug it into your computer and copy the same folders.</li>
+=>
+--
+<li>To move to LOOM-8 SD, back up here, install LOOM-8 SD, then restore the backup. The restore copies its samples to the card's <code>/samples/LOOM-8 bank</code> folder. Turn the FM-1 off and on after the restore to load them.</li>
+=>
+--
+To make a WAV of a song or a scene from a backup, use <a href="../export/">the export page</a>.
+=>
+Aus einem Backup machst du auf der Seite <a href="../export/">Export</a> eine WAV-Datei von einem Song oder einer Szene.
+--
+A cut cable or a damaged file changes nothing. Even a power cut during the write leaves either what was there or the backup, never a mix.
+=>
+Ein gezogenes Kabel oder eine beschädigte Datei ändert nichts. Selbst wenn beim Schreiben der Strom ausfällt, hast du entweder den alten Stand oder das Backup, nie ein Gemisch.
+--
+The browser asks once for permission to use MIDI with SysEx. Allow it, and close other apps that use the FM-1's MIDI first.
+=>
+Der Browser fragt einmal, ob er MIDI mit SysEx benutzen darf. Erlaube es, und schließ vorher andere Programme, die den FM-1 per MIDI benutzen.
+--
+You can also do it from a terminal, in LOOM-8's repository: <code>python3 base/tools/fm1_backup.py</code> for the projects and presets (the same files: it leaves their samples alone), and <code>python3 tools/loom_samples.py backup</code> / <code>restore</code> for the samples (its restore takes this page's files too).
+=>
+Es geht auch im Terminal, im Ordner des Quellcodes: <code>python3 base/tools/fm1_backup.py</code> für Projekte und Presets, <code>python3 tools/loom_samples.py backup</code> / <code>restore</code> für die Samples.
+--
+`The FM-1 runs other firmware (${other}), not ${NAME}. Install ${NAME} first.`
+=>
+`Auf dem FM-1 läuft eine andere Firmware (${other}). Installiere zuerst Drift.`
+--
+`${NAME} not found. Plug the FM-1 in with a USB data cable, close other apps that use its MIDI, and try again.`
+=>
+`Kein FM-1 mit Drift gefunden. Verbinde ihn mit einem USB-Datenkabel, schließ andere Programme, die sein MIDI benutzen, und versuch es noch einmal.`
+--
+"The FM-1 was disconnected. Plug it in and press Back up again."
+=>
+"Die Verbindung zum FM-1 ist abgebrochen. Steck ihn wieder an und drück noch einmal auf „Sichern“."
+--
+`${NAME} didn't answer. If it's an older ${NAME} without backup, update it on the Install page.`
+=>
+`Drift hat nicht geantwortet. Ist es eine ältere Version ohne Backup, aktualisiere sie auf der Seite „Installieren“.`
+--
+`${NAME} stopped sending. Press Back up again.`
+=>
+`Drift sendet nicht mehr. Drück noch einmal auf „Sichern“.`
+--
+"A piece of the backup went missing on the way. Press Back up again."
+=>
+"Ein Teil des Backups ging unterwegs verloren. Drück noch einmal auf „Sichern“."
+--
+`${NAME} could not read everything it saves, in its memory or on its card (status ${status}). Try again.`
+=>
+`Drift konnte nicht alles Gespeicherte lesen (Status ${status}). Versuch es noch einmal.`
+--
+"The backup arrived damaged. Press Back up again."
+=>
+"Das Backup kam beschädigt an. Drück noch einmal auf „Sichern“."
+--
+`The backup arrived damaged (${e.message}). Press Back up again.`
+=>
+`Das Backup kam beschädigt an (${e.message}). Drück noch einmal auf „Sichern“.`
+--
+`The FM-1 was disconnected. Nothing changed, unless ${NAME} said RESTORED.`
+=>
+`Die Verbindung zum FM-1 ist abgebrochen. Nichts wurde geändert, außer wenn RESTORED auf dem Display stand.`
+--
+`${NAME} stopped asking for the file. Nothing changed.`
+=>
+`Drift fragt nicht mehr nach der Datei. Nichts wurde geändert.`
+--
+`${NAME} didn't answer. If it's an older ${NAME} without restore, update it on the Install page.`
+=>
+`Drift hat nicht geantwortet. Ist es eine ältere Version ohne Zurückspielen, aktualisiere sie auf der Seite „Installieren“.`
+--
+"The FM-1 was disconnected. Nothing changed."
+=>
+"Die Verbindung zum FM-1 ist abgebrochen. Nichts wurde geändert."
+--
+"Your other projects, presets, kits and samples stay as they are."
+=>
+"Deine anderen Projekte, Presets, Kits und Samples bleiben, wie sie sind."
+--
+"Everything"
+=>
+"Alles"
+--
+` You can also save one ${PARTS.one} by itself.`
+=>
+` Du kannst auch ein einzelnes Projekt sichern.`
+--
+` To restore one ${PARTS.one}, choose a file and pick the ${PARTS.one} and where it goes. Everything else stays as it is.`
+=>
+` Für ein einzelnes Projekt wählst du eine Datei, dann das Projekt und seinen Platz. Alles andere bleibt, wie es ist.`
+--
+`${cap(PARTS.one)} ${k + 1}`
+=>
+`Projekt ${k + 1}`
+--
+`${PARTS.one} ${k + 1}`
+=>
+`Projekt ${k + 1}`
+--
+`${cap(PARTS.one)} ${p.k + 1} (${p.said})`
+=>
+`Projekt ${p.k + 1} (${p.said})`
+--
+"Everything in it"
+=>
+"Alles darin"
+--
+"Try"
+=>
+"Testen"
+--
+"No other MIDI ports."
+=>
+"Keine weiteren MIDI-Ports."
+--
+`No FM-1 answered on ${name}.`
+=>
+`Auf ${name} hat kein FM-1 geantwortet.`
+--
+`Found ${FW.name} on ${name}. This browser remembers it. Press Back up or Restore again.`
+=>
+`Drift auf ${name} gefunden. Der Browser merkt sich das. Drück noch einmal auf „Sichern“ oder „Zurückspielen“.`
+--
+"This browser has no Web MIDI. Open this page in Chrome or Edge."
+=>
+"Dieser Browser kann kein Web-MIDI. Öffne die Seite in Chrome oder Edge."
+--
+"MIDI with SysEx was not allowed. Allow MIDI in the site settings (the address bar), then try again."
+=>
+"MIDI mit SysEx wurde nicht erlaubt. Erlaube MIDI in den Einstellungen der Seite (in der Adressleiste) und versuch es noch einmal."
+--
+`Looking for ${esc(FW.name)}&hellip;`
+=>
+`Suche den FM-1&hellip;`
+--
+`Receiving the backup from ${esc(FW.name)}&hellip;`
+=>
+`Empfange das Backup&hellip;`
+--
+`Receiving the backup: ${n.toLocaleString("en")} bytes`
+=>
+`Empfange das Backup: ${n.toLocaleString("de")} Bytes`
+--
+`Receiving ${esc(ex.what)} from ${esc(FW.name)}&hellip;`
+=>
+`Empfange ${esc(ex.what)}&hellip;`
+--
+`Receiving ${esc(ex.what)}: ${Math.floor(f * 100)} percent`
+=>
+`Empfange ${esc(ex.what)}: ${Math.floor(f * 100)} Prozent`
+--
+`Done. <b>${esc(name)}</b> is in your downloads. It holds ${esc(PARTS.one)} ${one + 1} (${esc(said)}).${note ? " " + esc(note) : ""}`
+=>
+`Fertig. <b>${esc(name)}</b> liegt in deinen Downloads. Darin ist Projekt ${one + 1} (${esc(said)}).${note ? " " + esc(note) : ""}`
+--
+`<br>${esc(FW.name)} was playing, so changes it hadn't saved yet aren't in it. To include them, stop ${esc(FW.name)} and back up again.`
+=>
+`<br>Der FM-1 hat gerade gespielt, ungespeicherte Änderungen fehlen deshalb. Damit sie dabei sind, stopp ihn und sichere noch einmal.`
+--
+`Done. <b>${esc(name)}</b> is in your downloads. It holds ${esc(PB.summary(objs))}`
+=>
+`Fertig. <b>${esc(name)}</b> liegt in deinen Downloads. Darin: ${esc(PB.summary(objs))}`
+--
+`, and ${esc(s.ex.check(s.data))}`
+=>
+`, dazu ${esc(s.ex.check(s.data))}`
+--
+`, and ${typeof c === "string" ? c : c.said}`
+=>
+`, dazu ${typeof c === "string" ? c : c.said}`
+--
+`${used} of ${objs.length} parts with something saved (${total.toLocaleString("en")} bytes)`
+=>
+`${used} von ${objs.length} Teilen mit Inhalt (${total.toLocaleString("de")} Bytes)`
+--
+`<br><b>Not everything is in it.</b>
+=>
+`<br><b>Es ist nicht alles darin.</b>
+--
+`<b>${esc(f.name)}</b>: ${esc(PARTS.one)} ${parts[0].k + 1} (${esc(parts[0].said)}).`
+=>
+`<b>${esc(f.name)}</b>: Projekt ${parts[0].k + 1} (${esc(parts[0].said)}).`
+--
+`Ready to restore. Stop ${esc(FW.name)} first, then press Restore.`
+=>
+`Bereit. Stopp zuerst den FM-1, dann drück „Zurückspielen“.`
+--
+`<b>${esc(f.name)}</b>: ${esc(err.message)} Choose a ${esc(FW.name)} backup (.${esc(FW.ext)}) instead.`
+=>
+`<b>${esc(f.name)}</b>: ${esc(err.message)} Wähl stattdessen ein Backup von Drift (.${esc(FW.ext)}).`
+--
+`Replace ${PARTS.one} ${a.to + 1}`
+=>
+`Projekt ${a.to + 1} ersetzen`
+--
+"Replace everything"
+=>
+"Alles ersetzen"
+--
+`Replace ${esc(PARTS.one)} ${a.to + 1} on ${esc(FW.name)} with ${esc(PARTS.one)} ${a.from + 1} from <b>${esc(picked.name)}</b>? ${esc(PARTS.rest)} ${esc(FW.name)} asks too, on its screen.`
+=>
+`Projekt ${a.to + 1} auf dem FM-1 durch Projekt ${a.from + 1} aus <b>${esc(picked.name)}</b> ersetzen? ${esc(PARTS.rest)} Der FM-1 fragt auf seinem Display noch einmal nach.`
+--
+`Replace ${picked.left ? "what's in this backup" : "everything"} on ${esc(FW.name)} with <b>${esc(picked.name)}</b>? ${esc(FW.name)} asks too, on its screen.`
+=>
+`${picked.left ? "Was in diesem Backup ist," : "Alles"} auf dem FM-1 durch <b>${esc(picked.name)}</b> ersetzen? Der FM-1 fragt auf seinem Display noch einmal nach.`
+--
+`Sending the backup to ${esc(FW.name)}&hellip;`
+=>
+`Sende das Backup&hellip;`
+--
+`Sending the backup: ${Math.floor(pct)} percent`
+=>
+`Sende das Backup: ${Math.floor(pct)} Prozent`
+--
+`Sent and checked. ${esc(FW.name)} now asks <b>RESTORE FROM USB?</b> on the FM-1. Press <kbd>SEL</kbd> to restore, or <kbd>HOME</kbd> to keep what you have.`
+=>
+`Gesendet und geprüft. Auf dem FM-1 steht jetzt <b>RESTORE FROM USB?</b> Drück <kbd>SEL</kbd> zum Zurückspielen oder <kbd>HOME</kbd>, um alles zu lassen, wie es ist.`
+--
+`Done. ${esc(cap(PARTS.one))} ${a.to + 1} is now ${esc(PARTS.one)} ${a.from + 1} from ${esc(picked.name)}.${note ? " " + esc(note) : ""}`
+=>
+`Fertig. Projekt ${a.to + 1} ist jetzt Projekt ${a.from + 1} aus ${esc(picked.name)}.${note ? " " + esc(note) : ""}`
+--
+`Restored. Now sending ${esc(s.ex.what)}&hellip;`
+=>
+`Zurückgespielt. Sende jetzt ${esc(s.ex.what)}&hellip;`
+--
+`Sending ${esc(s.ex.what)}: ${Math.floor(f * 100)} percent`
+=>
+`Sende ${esc(s.ex.what)}: ${Math.floor(f * 100)} Prozent`
+--
+`${FW.name} restored the backup, but not ${s.ex.what}: ${e.message} Restore again to send them.`
+=>
+`Das Backup ist zurückgespielt, aber nicht ${s.ex.what}: ${e.message} Spiel es noch einmal zurück, um das nachzuholen.`
+--
+`Done. ${esc(FW.name)} restored the backup and ${esc(secs.map((s) => s.ex.what).join(" and "))}, and reloaded everything.${notes}`
+=>
+`Fertig. Das Backup und ${esc(secs.map((s) => s.ex.what).join(" und "))} sind zurückgespielt und neu geladen.${notes}`
+--
+`Done. ${esc(FW.name)} restored the backup and reloaded everything.${notes}`
+=>
+`Fertig. Das Backup ist zurückgespielt und neu geladen.${notes}`
+--
+`<b>STOP FIRST.</b> ${esc(FW.name)} is playing. Press <kbd>PLAY</kbd> on the FM-1 to stop it, then press Restore again. Nothing changed.`
+=>
+`<b>Erst stoppen.</b> Der FM-1 spielt gerade. Drück dort <kbd>PLAY</kbd> zum Stoppen und dann hier noch einmal „Zurückspielen“. Nichts wurde geändert.`
+--
+"Not restored. Nobody answered on the FM-1 within a minute. Nothing changed. Press Restore again, then press <kbd>SEL</kbd> on the FM-1."
+=>
+"Nicht zurückgespielt. Am FM-1 kam eine Minute lang keine Antwort. Nichts wurde geändert. Drück noch einmal „Zurückspielen“ und dann <kbd>SEL</kbd> am FM-1."
+--
+"Not restored. <kbd>HOME</kbd> was pressed on the FM-1. Nothing changed."
+=>
+"Nicht zurückgespielt. Am FM-1 wurde <kbd>HOME</kbd> gedrückt. Nichts wurde geändert."
+--
+`Not restored. This ${esc(FW.name)} can't take a backup that leaves parts out. Update it on the Install page, then restore again. Nothing changed.`
+=>
+`Nicht zurückgespielt. Diese Version nimmt kein unvollständiges Backup an. Aktualisiere sie auf der Seite „Installieren“ und versuch es noch einmal. Nichts wurde geändert.`
+--
+`Not restored. There was a problem with ${esc(PB.ERRORS[code] || "code " + code)}.`
+=>
+`Nicht zurückgespielt. Problem: ${esc(PB.ERRORS[code] || "Code " + code)}.`
+--
+" Nothing changed. Try again."
+=>
+" Nichts wurde geändert. Versuch es noch einmal."
+@ backup export
+`This file is too short to be a ${NAME} backup.`
+=>
+`Diese Datei ist zu kurz für ein Backup.`
+--
+`This file is not a ${NAME} backup.`
+=>
+`Diese Datei ist kein Backup von Drift.`
+--
+"This backup is damaged (its head)."
+=>
+"Dieses Backup ist beschädigt (Anfang der Datei)."
+--
+`This is a backup from an older ${NAME} (version ${ver}). This ${NAME} can't restore it. Nothing was changed.`
+=>
+`Dieses Backup stammt von einer älteren Version (${ver}) und lässt sich hier nicht zurückspielen. Nichts wurde geändert.`
+--
+`This is a backup from a newer ${NAME} (version ${ver}). Update this ${NAME} first, then restore it.`
+=>
+`Dieses Backup stammt von einer neueren Version (${ver}). Aktualisiere zuerst Drift.`
+--
+"This backup is cut short."
+=>
+"Dieses Backup ist abgeschnitten."
+--
+`This backup is damaged (part ${k + 1}).`
+=>
+`Dieses Backup ist beschädigt (Teil ${k + 1}).`
+--
+`This backup is damaged (part ${k + 1}: a byte changed).`
+=>
+`Dieses Backup ist beschädigt (Teil ${k + 1}: ein Byte ist verändert).`
+--
+"This backup is damaged (the whole file's check)."
+=>
+"Dieses Backup ist beschädigt (Prüfsumme der Datei)."
+--
+"the samples"
+=>
+"die Samples"
+--
+`${b.count} sample${b.count === 1 ? "" : "s"} (${Math.round(b.used / 1024)} KB)`
+=>
+`${b.count} Sample${b.count === 1 ? "" : "s"} (${Math.round(b.used / 1024)} KB)`
+@ samples
+<title>Samples · LOOM-8</title>
+=>
+<title>Samples · Drift</title>
+--
+Choose the sounds that go on your FM-1: LOOM-8's own, and up to 32 of yours.
+=>
+Wähl die Klänge für deinen FM-1: die mitgelieferten und bis zu 32 eigene.
+--
+<p class="small">Running LOOM-8 SD? Its samples are files on the card. Add them on the <a href="card/">card samples page</a> instead.</p>
+=>
+--
+<h2>1. Connect the FM-1</h2>
+=>
+<h2>1. FM-1 verbinden</h2>
+--
+<button id="connect">Connect</button>
+=>
+<button id="connect">Verbinden</button>
+--
+By USB, with LOOM-8 running, in Chrome or Edge.
+=>
+Per USB, mit laufendem Drift, in Chrome oder Edge.
+--
+<h2>2. Choose the sounds</h2>
+=>
+<h2>2. Klänge wählen</h2>
+--
+<h3>LOOM-8's own</h3>
+=>
+<h3>Mitgeliefert</h3>
+--
+<b>Drums and instruments</b>
+=>
+<b>Drums und Instrumente</b>
+--
+The kits and the sample and tulle engines' presets play them (109 KB).
+=>
+Für die Kits und die Presets der Engines sample und tulle (109 KB).
+--
+Add LOOM-8's sounds
+=>
+Klänge hinzufügen
+--
+The slice engine's presets play them (86 KB).
+=>
+Für die Presets der Slice-Engine (86 KB).
+--
+Add the breaks
+=>
+Breaks hinzufügen
+--
+<h3>Yours</h3>
+=>
+<h3>Eigene</h3>
+--
+WAV, AIFF, MP3 or FLAC files, or a LOOM-8 backup (.loom8) for the ones it holds. You can also drop them on this page, or on a sample below to replace it.
+=>
+WAV-, AIFF-, MP3- oder FLAC-Dateien oder die Samples aus einem Backup (.loom8). Du kannst sie auch auf diese Seite ziehen, oder auf ein Sample unten, um es zu ersetzen.
+--
+>Add samples</button>
+=>
+>Samples hinzufügen</button>
+--
+<b>Wavetables for jacquard</b>
+=>
+<b>Wavetables für jacquard</b>
+--
+WAV files from Serum or Vital, or single cycles. They become its tables U1, U2 and so on, after its own nine. <a href="#wavetables">What works</a>
+=>
+WAV-Dateien aus Serum oder Vital oder einzelne Schwingungen. Sie werden zu den Tabellen U1, U2 und so weiter, nach den neun eingebauten. <a href="#wavetables">Was funktioniert</a>
+--
+>Add wavetables</button>
+=>
+>Wavetables hinzufügen</button>
+--
+<b>Quality</b>
+=>
+<b>Qualität</b>
+--
+For the samples you add: higher is brighter and takes more room.
+=>
+Für neue Samples: Höher klingt heller und braucht mehr Platz.
+--
+aria-label="Quality of new samples"
+=>
+aria-label="Qualität neuer Samples"
+--
+Auto: the best that fits
+=>
+Automatisch: das Beste, was passt
+--
+<h3>One by one</h3>
+=>
+<h3>Einzeln</h3>
+--
+The breaks and your samples. To play yours, turn the sample knob past LOOM-8's own to user 1, user 2 and so on.
+=>
+Die Breaks und deine Samples. Um deine zu spielen, dreh den Regler „sample“ über die mitgelieferten hinaus zu user 1, user 2 und so weiter.
+--
+aria-label="Samples on the FM-1"
+=>
+aria-label="Samples auf dem FM-1"
+--
+Connect to see the samples on the FM-1.
+=>
+Verbinde den FM-1, um seine Samples zu sehen.
+--
+<h2>3. Send them</h2>
+=>
+<h2>3. Senden</h2>
+--
+>Send to the FM-1</button>
+=>
+>An den FM-1 senden</button>
+--
+>Discard changes</button>
+=>
+>Änderungen verwerfen</button>
+--
+aria-label="Progress"
+=>
+aria-label="Fortschritt"
+--
+aria-label="Samples to add"
+=>
+aria-label="Samples zum Hinzufügen"
+--
+Make a kit (optional)
+=>
+Eigenes Kit bauen (optional)
+--
+For a drum kit of your own on a kit track. Give each black key a drum model, one of the samples above, or a new file. The rest of the kit (each key's tuning, envelope, filter and level) comes from the kit you start from, and you shape it on the FM-1.
+=>
+Für ein eigenes Drum-Kit auf einer Kit-Spur. Gib jeder schwarzen Taste ein Drum-Modell, eines der Samples von oben oder eine neue Datei. Alles andere (Stimmung, Hüllkurve, Filter und Pegel jeder Taste) kommt aus dem Kit, mit dem du anfängst, und du formst es am FM-1.
+--
+A kit has a button of its own, <b>Save the kit</b>, which puts it straight on the FM-1, in one of its eight user kits, K1 to K8. If you changed the samples above, it sends them first. Then, on a kit track, press <b>EDIT</b>, press <b>SEL</b> and choose the kit on the KIT row.
+=>
+Ein Kit hat einen eigenen Knopf, <b>Kit speichern</b>. Er legt es direkt auf einen der acht Plätze K1 bis K8 im FM-1. Hast du oben Samples geändert, sendet er sie zuerst. Drück dann auf einer Kit-Spur <b>EDIT</b>, dann <b>SEL</b> und wähl das Kit in der Zeile KIT.
+--
+<label class="q">Start from <select
+=>
+<label class="q">Anfangen mit <select
+--
+Connect to make a kit.
+=>
+Verbinde den FM-1, um ein Kit zu bauen.
+--
+On the FM-1, save to <select
+=>
+Auf dem FM-1 speichern in <select
+--
+>Save the kit</button>
+=>
+>Kit speichern</button>
+--
+aria-label="A sample for the key"
+=>
+aria-label="Ein Sample für die Taste"
+--
+<h2>How samples play</h2>
+=>
+<h2>So spielen Samples</h2>
+--
+<b>Root</b> is the note that plays a sample at its own pitch on a synth track (a note in the file's name sets it: "piano_C4.wav"). <b>Loop</b> says the file is a loop of that many bars, for the slice engine: it then plays at the song's tempo, slice 1 on the lowest key. A loop stored in a WAV file is kept for the sample engine's loop mode.
+=>
+Der <b>Grundton</b> ist die Note, bei der ein Sample auf einer Synth-Spur in seiner eigenen Tonhöhe spielt (eine Note im Dateinamen setzt ihn: „piano_C4.wav“). <b>Loop</b> sagt, wie viele Takte die Datei lang ist. Die Slice-Engine spielt sie dann im Tempo des Songs, Slice 1 liegt auf der tiefsten Taste. Ein Loop aus einer WAV-Datei bleibt für den Loop-Modus der Sample-Engine erhalten.
+--
+Press Edit slices on a sample to set where the slice engine cuts it, then Send, and turn the slice engine's slices to custom. A sample without points plays 8 even slices there. LOOM-8 0.20.3 and earlier ignore the points and cut evenly, and sending the samples again with an older copy of this page or of loom_samples.py loses them.
+=>
+Mit „Slices bearbeiten“ legst du fest, wo die Slice-Engine ein Sample schneidet. Sende es dann und stell in der Slice-Engine „slices“ auf „custom“. Ein Sample ohne Schnittpunkte spielt dort 8 gleich lange Slices.
+--
+The breaks are classic, heat, choke and ecstasy. The slice engine's presets and your projects find them by name, whatever their place in the list. They are free loops posted by u/FCTRYBEATS, with permission to use them in any project.
+=>
+Die Breaks heißen classic, heat, choke und ecstasy. Die Presets der Slice-Engine und deine Projekte finden sie am Namen, egal wo sie in der Liste stehen. Es sind freie Loops von u/FCTRYBEATS, die du in jedem Projekt benutzen darfst.
+--
+A wavetable is a WAV with frames of 2048 samples back to back, as Serum and Vital save them (a <code>clm</code> chunk may give another size), or a single cycle. 16 frames are kept, spread across the table, each 128 samples (2 KB a table). Each table takes one of the 32 places your samples use.
+=>
+Eine Wavetable ist eine WAV-Datei mit aneinandergereihten Abschnitten von 2048 Samples, wie Serum und Vital sie speichern (ein <code>clm</code>-Block kann eine andere Länge nennen), oder eine einzelne Schwingung. Davon bleiben 16 Abschnitte, über die Tabelle verteilt, mit je 128 Samples (2 KB pro Tabelle). Jede Tabelle belegt einen der 32 Plätze für deine Samples.
+--
+Sending replaces the whole bank: the samples already there are kept exactly as they are. The FM-1's sound stops for a moment while it writes. Removing or moving a sample renumbers the ones after it, so a track that used one plays its new neighbour instead. The bank holds about 18 seconds at 22 kHz, 35 at 11 kHz.
+=>
+Beim Senden wird die ganze Bank geschrieben, vorhandene Samples bleiben dabei genau erhalten. Der Ton des FM-1 setzt kurz aus. Entfernst oder verschiebst du ein Sample, ändern sich die Nummern der folgenden, und eine Spur spielt dann das neue an dieser Stelle. Die Bank fasst etwa 18 Sekunden mit 22 kHz oder 35 mit 11 kHz.
+--
+Also from the command line: <code>tools/loom_samples.py</code>, in <a href="https://github.com/charlesvestal/fm1-loom">the source</a>. LOOM-8 is MPL-2.0, built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (Hügelton Instruments). <a href="../manual/#samples">The manual's Samples section</a>.
+=>
+Es geht auch im Terminal mit <code>tools/loom_samples.py</code> aus dem <a href="https://github.com/maceblue/fm1-drift/tree/drift">Quellcode</a>. Mehr dazu steht im <a href="../manual/#samples">Handbuch unter „Samples“</a> (englisch).
+--
+>Auto</option>
+=>
+>Automatisch</option>
+--
+" (as it is)"
+=>
+" (wie es ist)"
+--
+>no (a one-shot)</option>
+=>
+>nein (One-Shot)</option>
+--
+${b} bar${b > 1 ? "s" : ""}</option>
+=>
+${b} Takt${b > 1 ? "e" : ""}</option>
+--
+No samples of your own yet.
+=>
+Noch keine eigenen Samples.
+--
+"Reading…"
+=>
+"Lese…"
+--
+BPM at its own speed
+=>
+BPM im eigenen Tempo
+--
+" · new"
+=>
+" · neu"
+--
+" · made smaller"
+=>
+" · verkleinert"
+--
+>Replace</button>
+=>
+>Ersetzen</button>
+--
+>Remove</button>
+=>
+>Entfernen</button>
+--
+<label>Root <select
+=>
+<label>Grundton <select
+--
+title="The rate this sample is stored at: higher is brighter and takes more room">Quality <select
+=>
+title="Die Rate, mit der dieses Sample gespeichert wird: höher klingt heller und braucht mehr Platz">Qualität <select
+--
+`Edit slices${it.cuts
+=>
+`Slices bearbeiten${it.cuts
+--
+`Too much for the FM-1: ${plan.err.replace(/^too long: /, "")}. Remove a sample, shorten one, `
+=>
+`Zu viel für den FM-1: ${plan.err.replace(/^too long: /, "")}. Entferne ein Sample, kürze eines, `
+--
+"pick a lower quality, or leave out some of LOOM-8's own sounds."
+=>
+"nimm eine niedrigere Qualität oder lass mitgelieferte Klänge weg."
+--
+"or pick a lower quality."
+=>
+"oder nimm eine niedrigere Qualität."
+--
+`${items.filter((x) => !isWt(x)).length} sample${
+=>
+`${items.filter((x) => !isWt(x)).length} Sample${
+--
+`, ${items.filter(isWt).length} wavetable${
+=>
+`, ${items.filter(isWt).length} Wavetable${
+--
+`, ${KB(plan.used)} of ${KB(BANK_MAX_DATA)}`
+=>
+`, ${KB(plan.used)} von ${KB(BANK_MAX_DATA)}`
+--
+" (LOOM-8's own sounds take 109 KB of it)"
+=>
+" (davon 109 KB für die mitgelieferten Klänge)"
+--
+`; new samples at ${(plan.chose / 1000).toFixed(plan.chose % 1000 ? 1 : 0)} kHz.`
+=>
+`; neue Samples mit ${(plan.chose / 1000).toFixed(plan.chose % 1000 ? 1 : 0)} kHz.`
+--
+"Leave out LOOM-8's sounds"
+=>
+"Klänge weglassen"
+--
+"The kits and the sample and tulle engines' presets play "
+=>
+"Für die Kits und die Presets der Engines sample und tulle. "
+--
+"them. Leave them out for 109 KB more room of your own."
+=>
+"Lass sie weg, wenn du 109 KB mehr Platz für eigene brauchst."
+--
+"Leave out the breaks"
+=>
+"Breaks weglassen"
+--
+"Not on the FM-1: the slice engine's presets are silent without them (86 KB)."
+=>
+"Nicht auf dem FM-1: Ohne sie sind die Presets der Slice-Engine stumm (86 KB)."
+--
+"The slice engine's presets play them. Leave them out for 86 KB more room of your own."
+=>
+"Für die Presets der Slice-Engine. Lass sie weg, wenn du 86 KB mehr Platz für eigene brauchst."
+--
+`${it.name} removed.`
+=>
+`${it.name} entfernt.`
+--
+"Reading the wavetables…"
+=>
+"Lese die Wavetables…"
+--
+`${got} wavetable${got === 1 ? "" : "s"} added: send them to the FM-1.`
+=>
+`${got} Wavetable${got === 1 ? "" : "s"} hinzugefügt. Sende sie jetzt an den FM-1.`
+--
+` Not read: ${bad.join(", ")}.`
+=>
+` Nicht gelesen: ${bad.join(", ")}.`
+--
+>Add point</button>
+=>
+>Punkt setzen</button>
+--
+>Remove point</button>
+=>
+>Punkt entfernen</button>
+--
+>Clear</button>
+=>
+>Alle löschen</button>
+--
+<span>Start from</span>
+=>
+<span>Anfangen mit</span>
+--
+Click the waveform to add a point, and drag a point to move it. On the keyboard, the up and down arrows choose a slice, and the left and right arrows move its point. Hold Shift to move it further, or press Delete to remove it.
+=>
+Klick in die Wellenform, um einen Punkt zu setzen, und zieh ihn, um ihn zu verschieben. Auf der Tastatur wählen die Pfeile hoch und runter einen Slice, links und rechts verschieben seinen Punkt. Mit Umschalt geht es weiter, mit Entf löschst du ihn.
+--
+To play these slices on the FM-1, set the slice engine's <b>slices</b> to <b>custom</b>.
+=>
+Um diese Slices auf dem FM-1 zu spielen, stell in der Slice-Engine <b>slices</b> auf <b>custom</b>.
+--
+"The sample has no points."
+=>
+"Das Sample hat keine Punkte."
+--
+`The sample has ${it.cuts.length} slices.${it.cuts.length === CUT_MAX ? " That is the limit." : ""}`
+=>
+`Das Sample hat ${it.cuts.length} Slices.${it.cuts.length === CUT_MAX ? " Mehr geht nicht." : ""}`
+--
+`Play slice ${cutSel + 1}`
+=>
+`Slice ${cutSel + 1} spielen`
+--
+`A sample has at most ${CUT_MAX} slices.`
+=>
+`Ein Sample hat höchstens ${CUT_MAX} Slices.`
+--
+"There is no room for a point there."
+=>
+"Dort ist kein Platz für einen Punkt."
+--
+"The sound couldn't start. Try again."
+=>
+"Der Ton ließ sich nicht starten. Versuch es noch einmal."
+--
+" Press Send to the FM-1 to put them there."
+=>
+" Drück „An den FM-1 senden“, um sie zu übertragen."
+--
+"Reading the files…"
+=>
+"Lese die Dateien…"
+--
+`Couldn't read ${bad.join(", ")}. Use WAV, AIFF, MP3 or FLAC files.`
+=>
+`Nicht lesbar: ${bad.join(", ")}. Nimm WAV-, AIFF-, MP3- oder FLAC-Dateien.`
+--
+`The FM-1 holds ${BANK_N} samples: ${list.length - take.length} not added.`
+=>
+`Der FM-1 fasst ${BANK_N} Samples: ${list.length - take.length} nicht hinzugefügt.`
+--
+"1 sample added."
+=>
+"1 Sample hinzugefügt."
+--
+`${got.length} samples added.`
+=>
+`${got.length} Samples hinzugefügt.`
+--
+`Couldn't fetch LOOM-8's sounds (HTTP ${r.status}). Check the connection and try again.`
+=>
+`Die Klänge konnten nicht geladen werden (HTTP ${r.status}). Prüf die Verbindung und versuch es noch einmal.`
+--
+"LOOM-8's sounds are already in the bank."
+=>
+"Die mitgelieferten Klänge sind schon in der Bank."
+--
+"Send or discard the new samples first, then add LOOM-8's sounds."
+=>
+"Sende oder verwirf zuerst die neuen Samples, dann füg die Klänge hinzu."
+--
+"Your samples take too much room for LOOM-8's sounds, even at 11 kHz. Remove some first."
+=>
+"Deine Samples lassen selbst mit 11 kHz keinen Platz für die mitgelieferten Klänge. Entferne zuerst einige."
+--
+"LOOM-8's sounds added, your samples made smaller to fit: send them to the FM-1."
+=>
+"Klänge hinzugefügt, deine Samples dafür verkleinert. Sende sie jetzt an den FM-1."
+--
+"LOOM-8's sounds added: send them to the FM-1."
+=>
+"Klänge hinzugefügt. Sende sie jetzt an den FM-1."
+--
+"LOOM-8's sounds left out: the kits' sample drums and the sample presets that use them are silent "
+=>
+"Klänge weggelassen: Die Kits und Presets, die sie benutzen, bleiben stumm, "
+--
+"until you add them again. Send to apply, or Discard to keep them."
+=>
+"bis du sie wieder hinzufügst. Sende, um das zu übernehmen, oder verwirf die Änderung."
+--
+"LOOM-8's sounds left out: send to the FM-1 to make the room."
+=>
+"Klänge weggelassen. Sende an den FM-1, um den Platz frei zu machen."
+--
+"The breaks left out: send to the FM-1 to make the room."
+=>
+"Breaks weggelassen. Sende an den FM-1, um den Platz frei zu machen."
+--
+"The breaks are already in the bank."
+=>
+"Die Breaks sind schon in der Bank."
+--
+"Fetching the breaks…"
+=>
+"Lade die Breaks…"
+--
+`${want.length === 4 ? "The four breaks" : want.map(([n]) => n).join(", ")} added: send them to the FM-1.`
+=>
+`${want.length === 4 ? "Die vier Breaks" : want.map(([n]) => n).join(", ")} hinzugefügt. Sende sie jetzt an den FM-1.`
+--
+"This browser can't talk to MIDI devices. Use Chrome or Edge."
+=>
+"Dieser Browser kann nicht mit MIDI-Geräten sprechen. Nimm Chrome oder Edge."
+--
+"Connecting…"
+=>
+"Verbinde…"
+--
+"Reading the samples…"
+=>
+"Lese die Samples…"
+--
+"Reading the samples"
+=>
+"Lese die Samples"
+--
+"Read again"
+=>
+"Neu lesen"
+--
+`Read ${items.length} sample${items.length === 1 ? "" : "s"} from the FM-1.`
+=>
+`${items.length} Sample${items.length === 1 ? "" : "s"} vom FM-1 gelesen.`
+--
+"Sending…"
+=>
+"Sende…"
+--
+"Erasing the samples…"
+=>
+"Lösche die Samples…"
+--
+"Sending"
+=>
+"Sende"
+--
+"Reading back…"
+=>
+"Lese zur Kontrolle zurück…"
+--
+`${e.message} ${img ? "Your samples are still on this page, but may be gone from the FM-1. Keep " + "this page open, check the cable" : "The samples may not all be erased. Check the cable"}, and press Send to the FM-1 again.`
+=>
+`${e.message} ${img ? "Deine Samples sind noch auf dieser Seite, aber vielleicht nicht mehr auf dem FM-1. Lass " + "die Seite offen, prüf das Kabel" : "Vielleicht sind nicht alle Samples gelöscht. Prüf das Kabel"} und drück noch einmal „An den FM-1 senden“.`
+--
+`Done: ${items.length} sample${items.length === 1 ? "" : "s"} on the FM-1`
+=>
+`Fertig: ${items.length} Sample${items.length === 1 ? "" : "s"} auf dem FM-1`
+--
+`, user 1 to user ${items.length}`
+=>
+`, user 1 bis user ${items.length}`
+--
+`, and LOOM-8's sounds.`
+=>
+`, dazu die mitgelieferten Klänge.`
+--
+"Your kits on the FM-1"
+=>
+"Deine Kits auf dem FM-1"
+--
+`Starting from ${kt.name}.`
+=>
+`Anfang: ${kt.name}.`
+--
+"Getting the kits…"
+=>
+"Lade die Kits…"
+--
+>new sample…</button>
+=>
+>neues Sample…</button>
+--
+"Drum models"
+=>
+"Drum-Modelle"
+--
+"Your samples"
+=>
+"Deine Samples"
+--
+"new: sent with the samples"
+=>
+"neu: wird mit den Samples gesendet"
+--
+"The samples don't fit, so nothing was sent. "
+=>
+"Die Samples passen nicht, deshalb wurde nichts gesendet. "
+--
+`Saving ${name} to K${slot + 1}…`
+=>
+`Speichere ${name} in K${slot + 1}…`
+--
+`Saved ${name} to K${slot + 1}. On a kit track, press EDIT, press SEL and choose it on the KIT row.`
+=>
+`${name} liegt jetzt in K${slot + 1}. Drück auf einer Kit-Spur EDIT, dann SEL und wähl es in der Zeile KIT.`
+@ presets
+<title>Presets · LOOM-8</title>
+=>
+<title>Presets · Drift</title>
+--
+<a class="home" href="../">LOOM-8</a>
+=>
+--
+LOOM-8 holds 64 user presets (U1 to U64, after its own sounds on PRESETS) and 8 user kits (K1 to K8). Open a <b>preset pack</b> (<code>.syx</code>), a LOOM-8 <b>backup</b> (<code>.loom8</code>), or a <b>Roland Juno-106</b> or <b>Sequential Prophet-5</b> bank you own (<code>.syx</code>: its patches become knit sounds, here in the page) as a library, put the presets and kits you want into the FM-1's slots, and send them. Or save what the FM-1 holds as a pack to share. The FM-1 connects by USB; use Chrome or Edge.
+=>
+Auf dem FM-1 ist Platz für 64 eigene Presets (U1 bis U64, hinter den mitgelieferten) und 8 eigene Kits (K1 bis K8). Öffne ein <b>Preset-Paket</b> (<code>.syx</code>), ein <b>Backup</b> (<code>.loom8</code>) oder eine eigene Bank vom <b>Roland Juno-106</b> oder <b>Sequential Prophet-5</b> (<code>.syx</code>, ihre Sounds werden hier in knit-Sounds umgerechnet). Leg die gewünschten Presets und Kits auf die Plätze und sende sie. Oder speichere die Presets deines FM-1 als Paket zum Weitergeben. Der FM-1 wird per USB verbunden, nimm Chrome oder Edge.
+--
+<button id="connect">Connect</button>
+=>
+<button id="connect">Verbinden</button>
+--
+Open a pack, a backup, or a Juno-106 or Prophet-5 bank
+=>
+Paket, Backup oder Bank (Juno-106, Prophet-5) öffnen
+--
+disabled>Save the FM-1's presets</button>
+=>
+disabled>Presets vom FM-1 speichern</button>
+--
+disabled>Send to the FM-1</button>
+=>
+disabled>An den FM-1 senden</button>
+--
+disabled>Clear what's placed</button>
+=>
+disabled>Auswahl leeren</button>
+--
+Drag from the library onto a slot, or select (shift-click for a run) and click a slot: several fill the slots from there on. Presets go to U slots, kits to K slots. To rename a preset or kit on the FM-1, use Rename beside it.
+=>
+Zieh Einträge aus der Bibliothek auf einen Platz. Oder wähl sie aus (Umschalt-Klick für mehrere) und klick auf einen Platz, mehrere füllen dann die folgenden. Presets kommen auf U-Plätze, Kits auf K-Plätze. Mit „Umbenennen“ änderst du einen Namen auf dem FM-1.
+--
+<h2 id="libh">Library</h2>
+=>
+<h2 id="libh">Bibliothek</h2>
+--
+placeholder="Filter by name" aria-label="Filter the library by name"
+=>
+placeholder="Nach Namen filtern" aria-label="Bibliothek nach Namen filtern"
+--
+Open a pack or a backup to see what's in it.
+=>
+Öffne ein Paket oder ein Backup, um den Inhalt zu sehen.
+--
+<h2 id="slotsh">On the FM-1</h2>
+=>
+<h2 id="slotsh">Auf dem FM-1</h2>
+--
+Connect to see the FM-1's user presets and kits.
+=>
+Verbinde den FM-1, um seine Presets und Kits zu sehen.
+--
+<h2>Where packs come from</h2>
+=>
+<h2>Woher Pakete kommen</h2>
+--
+A pack holds LOOM-8's own presets and kits, any engine: saved from an FM-1 here, from a backup, or made on a computer with <a href="https://github.com/charlesvestal/fm1-loom">LOOM-8's source</a> (<code>tools/loom_presets.py</code>). A Juno-106 or Prophet-5 bank is turned into knit sounds here as the source's <code>tools/juno_import.py</code> and <code>tools/prophet_import.py</code> do (the same sounds), each set to the level of LOOM-8's own pads; what knit can't do is listed beside it. A pack made by one version of LOOM-8 loads in later ones. Sending replaces the slots it goes to; the others stay as they are.
+=>
+Ein Paket enthält Presets und Kits für alle Engines: hier von einem FM-1 gespeichert, aus einem Backup oder am Computer erstellt (<code>tools/loom_presets.py</code> im <a href="https://github.com/maceblue/fm1-drift/tree/drift">Quellcode</a>). Pakete für LOOM-8 passen auch. Eine Bank vom Juno-106 oder Prophet-5 wird hier in knit-Sounds umgerechnet und im Pegel angepasst. Was knit nicht kann, steht daneben. Beim Senden werden nur die gewählten Plätze ersetzt, die anderen bleiben, wie sie sind.
+--
+"Only kits go into K slots."
+=>
+"Auf K-Plätze passen nur Kits."
+--
+"Only presets go into U slots."
+=>
+"Auf U-Plätze passen nur Presets."
+--
+"Rename"
+=>
+"Umbenennen"
+--
+"Give it a name first."
+=>
+"Gib zuerst einen Namen ein."
+--
+`${k} is now ${name}.`
+=>
+`${k} heißt jetzt ${name}.`
+--
+"now empty"
+=>
+"gerade leer"
+--
+"User presets"
+=>
+"Eigene Presets"
+--
+"User kits"
+=>
+"Eigene Kits"
+--
+"Reading the presets…"
+=>
+"Lese die Presets…"
+--
+"This LOOM-8 doesn't know preset packs yet. Update it on the install page, then connect again."
+=>
+"Diese Version kennt noch keine Preset-Pakete. Aktualisiere sie auf der Seite „Installieren“ und verbinde dann neu."
+--
+`Connected: ${names.filter(Boolean).length} of ${NUSER} user presets and ${knames.filter(Boolean).length} of `
+=>
+`Verbunden: ${names.filter(Boolean).length} von ${NUSER} eigenen Presets und ${knames.filter(Boolean).length} von `
+--
+`${NKITS} kits in use.`
+=>
+`${NKITS} Kits belegt.`
+--
+" Drag from the library onto a slot."
+=>
+" Zieh Einträge aus der Bibliothek auf einen Platz."
+--
+"Drag from the library onto a slot, or select and click a slot."
+=>
+"Zieh Einträge aus der Bibliothek auf einen Platz, oder wähl sie aus und klick auf einen Platz."
+--
+"Connect to the FM-1 to place them."
+=>
+"Verbinde den FM-1, um sie auf Plätze zu legen."
+--
+"Loading LOOM-8's emulator, to set each sound's level…"
+=>
+"Lade den Emulator, um die Pegel anzupassen…"
+--
+`Reading the FM-1's presets and kits (${d} of ${n})…`
+=>
+`Lese Presets und Kits vom FM-1 (${d} von ${n})…`
+--
+`Sending ${lib[i].name} to ${slot} (${++k} of ${todo.length})…`
+=>
+`Sende ${lib[i].name} an ${slot} (${++k} von ${todo.length})…`
+--
+`${ok} saved; ${bad} not: see the slots.`
+=>
+`${ok} gespeichert, ${bad} nicht: siehe Plätze.`
+--
+`Done: ${ok} saved on the FM-1.`
+=>
+`Fertig: ${ok} auf dem FM-1 gespeichert.`
+--
+"MIDI with SysEx was not allowed. Allow MIDI in the site settings (the address bar), then try again."
+=>
+"MIDI mit SysEx wurde nicht erlaubt. Erlaube MIDI in den Einstellungen der Seite (in der Adressleiste) und versuch es noch einmal."
+@ samples presets
+"An FM-1 is connected, but LOOM-8 didn't answer. Close other apps that use its MIDI port. If the FM-1 "
+=>
+"Ein FM-1 ist verbunden, aber Drift antwortet nicht. Schließ andere Programme, die seinen MIDI-Port benutzen. Ist der FM-1 "
+--
+"is in update mode, turn it off and on again. If it runs M-VAVE's firmware, install LOOM-8 on the install page."
+=>
+"im Update-Modus, schalte ihn aus und wieder ein. Läuft die Firmware von M-VAVE, installiere Drift auf der Seite „Installieren“."
+--
+"No FM-1 running LOOM-8 found. Connect it by USB, and close other apps that use its MIDI port."
+=>
+"Kein FM-1 mit Drift gefunden. Verbinde ihn per USB und schließ andere Programme, die seinen MIDI-Port benutzen."
+--
+`The FM-1 is running ${res.others[0]}, not LOOM-8. Install LOOM-8 on the install page, then connect again.`
+=>
+`Auf dem FM-1 läuft ${res.others[0]}. Installiere Drift auf der Seite „Installieren“ und verbinde dann neu.`
+--
+"The FM-1 stopped answering."
+=>
+"Der FM-1 antwortet nicht mehr."
+@ export
+<title>Export · LOOM-8</title>
+=>
+<title>Export · Drift</title>
+--
+Make a WAV file of a project's song, or of one of its scenes, its stems (each track in a file of its own), or a MIDI file of its notes. Your browser plays it faster than real time, so you don't need the FM-1 for it.
+=>
+Mach aus einem Projekt eine WAV-Datei vom ganzen Song oder einer Szene, einzelne Stems (jede Spur in einer eigenen Datei) oder eine MIDI-Datei mit den Noten. Dein Browser rechnet das schneller als in Echtzeit, du brauchst den FM-1 dafür nicht.
+--
+Save a backup of your FM-1 on <a href="../backup/">the backup page</a>, or press Save backup in <a href="../emu/">the emulator</a>. Or read it straight from the FM-1: connect it by USB and press Read from the FM-1. That works in Chrome or Edge.
+=>
+Sichere deinen FM-1 auf der Seite <a href="../backup/">Backup</a>, oder drück in der <a href="../emu/">Browser-Version</a> auf „Backup speichern“. Oder lies direkt vom FM-1: Verbinde ihn per USB und drück „Vom FM-1 lesen“. Das geht in Chrome und Edge.
+--
+Open the backup&hellip;
+=>
+Backup öffnen&hellip;
+--
+aria-disabled="false">Read from the FM-1</button>
+=>
+aria-disabled="false">Vom FM-1 lesen</button>
+--
+aria-label="Reading progress"
+=>
+aria-label="Fortschritt beim Lesen"
+--
+<label for="proj">Project</label>
+=>
+<label for="proj">Projekt</label>
+--
+<option>Open a backup first</option>
+=>
+<option>Öffne zuerst ein Backup</option>
+--
+<label for="what">Play</label>
+=>
+<label for="what">Inhalt</label>
+--
+<option>Pick a project first</option>
+=>
+<option>Wähl zuerst ein Projekt</option>
+--
+<label for="loops">How many times</label>
+=>
+<label for="loops">Wie oft</label>
+--
+>once</option><option value="2">2 times</option><option value="4">4 times</option>
+=>
+>einmal</option><option value="2">2-mal</option><option value="4">4-mal</option>
+--
+>8 times</option><option value="16">16 times</option>
+=>
+>8-mal</option><option value="16">16-mal</option>
+--
+aria-disabled="true">Export</button>
+=>
+aria-disabled="true">Exportieren</button>
+--
+aria-disabled="true">Export stems</button>
+=>
+aria-disabled="true">Stems exportieren</button>
+--
+aria-disabled="true">Export MIDI</button>
+=>
+aria-disabled="true">MIDI exportieren</button>
+--
+aria-label="Export progress"
+=>
+aria-label="Fortschritt beim Export"
+--
+<h2>What's in the file</h2>
+=>
+<h2>Was in der Datei ist</h2>
+--
+The file is 16-bit, 44.1 kHz stereo, at the level LOOM-8 sends to USB audio. A song plays from its first scene to the end of its last, and a scene plays as many times as you pick. Once through a scene is as long as its longest track that plays. After the music ends, the file goes on until the reverb and the echoes fade out, for up to 20 seconds.
+=>
+Die Datei ist 16 Bit, 44,1 kHz, stereo, mit dem Pegel, den der FM-1 über USB-Audio ausgibt. Ein Song spielt von der ersten bis zum Ende der letzten Szene, eine Szene so oft, wie du es wählst. Ein Durchlauf ist so lang wie die längste Spur, die spielt. Danach läuft die Datei weiter, bis Hall und Echo ausklingen, höchstens 20 Sekunden.
+--
+Export stems makes a zip of the same render: the master as master.wav, and each of tracks 1 to 8 in a stereo WAV of its own, named for its track, engine and sound. All nine files are the same length, so they line up from the start. Each track's file is the track at its level, with its pan and its sound's width, and its own filter and inserts. Its sends to FX 1 and FX 2, those effects, and the master's EQ, Master FX, filters, compressor and pump are only in master.wav. A track that is muted is silent in its file. The tracks LOOM-8 sends over USB audio are the same, but mono and before the pan. The zip also holds the notes, as notes.mid.
+=>
+„Stems exportieren“ macht daraus eine ZIP-Datei: den Master als master.wav und die Spuren 1 bis 8 je als eigene Stereo-WAV, benannt nach Spur, Engine und Sound. Alle neun Dateien sind gleich lang und passen von Anfang an übereinander. Jede Spur hat ihren Pegel, ihr Panorama, ihren Filter und ihre Insert-Effekte. Die Send-Effekte FX 1 und FX 2 und die Effekte auf dem Master sind nur in master.wav. Eine stummgeschaltete Spur ist in ihrer Datei still. Die Noten liegen als notes.mid dabei.
+--
+Press Export MIDI to save the notes as you wrote them, in a MIDI file at the project's tempo. It's ready right away, because nothing plays. It has a track for each of T1 to T8 that has notes, with each step's notes, velocity, length and nudge. Patterns loop and scenes follow the song, as they do when LOOM-8 plays. Muted tracks and kit sounds are left out. A step with a chance or a condition is always in the file. Swing, players such as the arp, the conductor, weaves, throws, step tricks, locks and MOD aren't in it, so it can sound different from the audio. It starts at the same point and has the same tempo as the stems, so the two line up. A kit's black keys 1 to 11 are the notes 36 to 46 (C1 to A#1). On a slice track, each note chooses a slice.
+=>
+„MIDI exportieren“ speichert die Noten so, wie du sie geschrieben hast, im Tempo des Projekts. Das ist sofort fertig, weil nichts gespielt werden muss. Jede Spur mit Noten bekommt eine eigene MIDI-Spur mit Noten, Anschlag, Länge und Versatz jedes Schritts. Stummgeschaltete Spuren und Kit-Sounds fehlen. Ein Schritt mit Zufall oder Bedingung steht immer in der Datei. Drift, Swing, Player wie der Arp, Conductor, Weave, Throws, Schritt-Tricks, Locks und MOD sind nicht enthalten, es kann also anders klingen als die WAV-Datei. Die schwarzen Tasten 1 bis 11 eines Kits sind die Noten 36 bis 46 (C1 bis A#1). Auf einer Slice-Spur wählt jede Note einen Slice.
+--
+Every voice sounds in the file, so a busy song can sound fuller than it does on the FM-1. The samples in the backup play too.
+=>
+In der Datei klingt jede Stimme, ein voller Song kann deshalb dichter klingen als auf dem FM-1. Auch die Samples aus dem Backup spielen mit.
+--
+Reading from the FM-1 changes nothing on it, and LOOM-8 can keep playing. If you have changes that aren't saved yet, stop LOOM-8 first so they're in the export too. Reading the samples takes the longest, up to a minute. The browser asks once for permission to use MIDI with SysEx. Allow it, and close other apps that use the FM-1's MIDI first.
+=>
+Das Lesen ändert nichts am FM-1, und er kann dabei weiterspielen. Hast du noch ungespeicherte Änderungen, stopp ihn vorher, damit sie mit im Export sind. Am längsten dauern die Samples, bis zu einer Minute. Der Browser fragt einmal, ob er MIDI mit SysEx benutzen darf. Erlaube es, und schließ vorher andere Programme, die den FM-1 per MIDI benutzen.
+--
+For details on backups, see <a href="../manual/#saving">the manual's Saving section</a>. The idea for this page came from Bloomy, gfcalvi's fork of LOOM-8.
+=>
+Mehr zu Backups steht im <a href="../manual/#saving">Handbuch unter „Saving“</a> (englisch). Die Idee für diese Seite stammt von Bloomy, einer Firmware von gfcalvi.
+--
+"Press Read from the FM-1 again"
+=>
+"Drück noch einmal „Vom FM-1 lesen“"
+--
+"Looking for LOOM-8…"
+=>
+"Suche den FM-1…"
+--
+"LOOM-8 didn't answer. Press Read from the FM-1 again."
+=>
+"Drift hat nicht geantwortet. Drück noch einmal „Vom FM-1 lesen“."
+--
+"Reading the projects and presets from LOOM-8…"
+=>
+"Lese Projekte und Presets…"
+--
+`Reading ${ex.what} from LOOM-8. This can take up to a minute.`
+=>
+`Lese ${ex.what}. Das kann bis zu einer Minute dauern.`
+--
+`The samples couldn't be read from the FM-1 (${e.message}). Check the USB cable, then export again.`
+=>
+`Die Samples ließen sich nicht vom FM-1 lesen (${e.message}). Prüf das USB-Kabel und exportiere noch einmal.`
+--
+"Exporting"
+=>
+"Exportiere"
+--
+"Exporting…"
+=>
+"Exportiere…"
+--
+"The export stopped. Reload the page to try again."
+=>
+"Der Export wurde abgebrochen. Lade die Seite neu und versuch es noch einmal."
+--
+"This page couldn't load LOOM-8. Reload the page to try again."
+=>
+"Der Emulator ließ sich nicht laden. Lade die Seite neu und versuch es noch einmal."
+--
+"Reading the backup…"
+=>
+"Lese das Backup…"
+--
+"No projects in this backup"
+=>
+"Keine Projekte in diesem Backup"
+--
+"Pick a project first"
+=>
+"Wähl zuerst ein Projekt"
+--
+"Open a backup first"
+=>
+"Öffne zuerst ein Backup"
+--
+`There are no projects ${where}.`
+=>
+`Keine Projekte ${where}.`
+--
+`${n} project${n === 1 ? "" : "s"} ${where}. Pick what to play, then press Export.${note}`
+=>
+`${n} Projekt${n === 1 ? "" : "e"} ${where}. Wähl den Inhalt und drück „Exportieren“.${note}`
+--
+"This browser can't talk to the FM-1. Open this page in Chrome or Edge, or open a backup file instead."
+=>
+"Dieser Browser kann nicht mit dem FM-1 sprechen. Nimm Chrome oder Edge, oder öffne eine Backup-Datei."
+--
+"From the FM-1"
+=>
+"Vom FM-1"
+--
+"on the FM-1"
+=>
+"auf dem FM-1"
+--
+" LOOM-8 was playing, so changes it hadn't saved yet aren't in it. To include them, stop LOOM-8 and read it again."
+=>
+" Der FM-1 hat gerade gespielt, ungespeicherte Änderungen fehlen deshalb. Damit sie dabei sind, stopp ihn und lies noch einmal."
+--
+>Scene ${s + 1}</option>
+=>
+>Szene ${s + 1}</option>
+--
+>Nothing to play</option>
+=>
+>Nichts zu spielen</option>
+--
+"Setting up the project with its samples…"
+=>
+"Bereite das Projekt mit seinen Samples vor…"
+--
+"There are no notes to export there. Muted tracks are left out."
+=>
+"Dort gibt es keine Noten zum Exportieren. Stummgeschaltete Spuren zählen nicht."

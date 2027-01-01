@@ -1,4 +1,4 @@
-<a href="https://maceblue.github.io/fm1-drift/"><img src="docs/drift/logo.svg" alt="Drift" width="460"></a>
+<a href="https://maceblue.github.io/fm1-drift/"><img src="docs/drift/logo.svg" alt="Drift by mace" width="460"></a>
 
 # FM-1 Drift
 
