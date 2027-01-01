@@ -114,11 +114,11 @@ def main(drift, version, out):
         page = dress(page, here)
         up = "../" * here.count("/")
         page, n = re.subn(r'<span class="lm-threads".*?</span>LOOM-8</a>',
-                          f'<img class="drift-logo" src="{up}drift/logo.svg" alt="Drift by mace" width="195" height="60"></a>', page)
+                          f'<img class="drift-logo" src="{up}drift/logo.svg" alt="Drift by mace" width="273" height="84"></a>', page)
         if n != 1:
             raise SystemExit(f"drift_site: {here or 'index'}: {n} names in the header, not one")
         page = swap(page, "</head>", f'<link rel="icon" type="image/svg+xml" href="{up}drift/icon.svg">\n'
-                    "<style>.lm-top .drift-logo { display: block; width: auto; height: 60px; }</style>\n</head>")
+                    "<style>.lm-top .drift-logo { display: block; width: auto; height: 84px; }</style>\n</head>")
         page = swap(page, ">Source</a></nav>", ">Quellcode</a></nav>")
         if here != "install/":                       # (the installer has its own)
             page = swap(swap(page, "</head>", FOOT_CSS + "</head>"), "</body>", FOOT + "</body>")
