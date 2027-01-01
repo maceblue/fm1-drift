@@ -19,8 +19,9 @@ from pathlib import Path
 REPO = "https://github.com/maceblue/fm1-drift"
 LOOM = "https://github.com/charlesvestal/fm1-loom"
 MANUAL_RECOVER = "../manual/#recover-an-fm-1-that-wont-start"
-TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Drift 0.90 spielt dort ohne Knackser, Regler und Tasten funktionieren. "
-         "Bisher ist es auf einem Gerät ausprobiert: Installiere es auf eigene Gefahr und mach vorher ein Backup.")
+TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Die Fassung vor 0.1 spielt dort ohne Knackser, Regler und Tasten funktionieren. "
+         "Version 0.1 merkt sich zusätzlich, wo du warst, und ist bisher nur im Simulator geprüft. Installiere sie auf eigene "
+         "Gefahr und mach vorher ein Backup.")
 LOGO = Path(__file__).resolve().parents[1] / "docs" / "drift"     # logo.svg, icon.svg: the start animation's threads
 
 BUTTON = f"""<section class="drift-install" aria-labelledby="drift-install-h">
@@ -100,7 +101,7 @@ def main(drift, version, out):
     changelog.line = lambda rel, v: (
         f'<p class="which" lang="de">Installiert wird Drift <strong>{v}</strong>, gebaut aus '
         f'<a href="{REPO}/tree/{sha}">{sha[:7]}</a>.</p>\n'
-        f'  <p class="note" lang="de">{TRIED} Aufgespielt wurde es dort mit dem Installationsprogramm am Mac, dieser '
+        f'  <p class="note" lang="de">{TRIED} Aufgespielt wurde Drift dort mit dem Installationsprogramm am Mac, dieser '
         f'Web-Installer ist bisher nur simuliert getestet. Falls der FM-1 danach nicht mehr startet, holt ein Mac die '
         f'Originalfirmware per USB zurück. <a href="{MANUAL_RECOVER}">Lies vorher, wie das geht</a> (englisch).</p>')
     changelog.latest = lambda rel, v, repo: ""
@@ -127,6 +128,11 @@ def main(drift, version, out):
     make_pages.dress = dressed
     make_pages.main(drift / "app" / "build" / f"loom-{version}.fwsc", version, out)
     shutil.rmtree(out / "changes")
+    # the firmware's two files under Drift's name (the installer finds them by the page's "pkg" and "res")
+    for name in (f"loom-{version}.fwsc", f"loom-{version}-res.bin"):
+        (out / "firmware" / name).rename(out / "firmware" / name.replace("loom-", "drift-"))
+    f = out / "install" / "index.html"
+    f.write_text(swap(f.read_text(encoding="utf-8"), f"firmware/loom-{version}", f"firmware/drift-{version}", 2), encoding="utf-8")
     shutil.copytree(LOGO, out / "drift")
 
     # the presets page is the one make_pages.py leaves without the site's header
