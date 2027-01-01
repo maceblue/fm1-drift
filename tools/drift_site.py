@@ -19,9 +19,8 @@ from pathlib import Path
 REPO = "https://github.com/maceblue/fm1-drift"
 LOOM = "https://github.com/charlesvestal/fm1-loom"
 MANUAL_RECOVER = "../manual/#recover-an-fm-1-that-wont-start"
-TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Die Fassung vor 0.1 spielt dort ohne Knackser, Regler und Tasten funktionieren. "
-         "Version 0.1 merkt sich zusätzlich, wo du warst, und ist bisher nur im Simulator geprüft. Installiere sie auf eigene "
-         "Gefahr und mach vorher ein Backup.")
+TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Bei Drift 0.1 passen dort Ton, Display und Bedienung. "
+         "Bisher ist es auf einem Gerät ausprobiert: Installiere es auf eigene Gefahr und mach vorher ein Backup.")
 LOGO = Path(__file__).resolve().parents[1] / "docs" / "drift"     # logo.svg, icon.svg: the start animation's threads
 
 BUTTON = f"""<section class="drift-install" aria-labelledby="drift-install-h">
