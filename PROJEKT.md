@@ -65,6 +65,19 @@ Schriftgröße noch THEME je verstellt wurde. Nach einem Update gilt das auch f�
 verstellt hat, behält seine Einstellung. Die Szenarien der Tests laufen weiter in kleiner Schrift (`LOOM_SMALL_TYPE=1`),
 nur `tests/scenarios/largetype.xy` nicht.
 
+**FM-1 als Bedienfeld der Browser-Version** (`app/remote.c`, `app/web/emu/link.js`, ab Drift 0.2)
+- Auf der Seite: einschalten, FM-1 VERBINDEN. Regler, Tasten und MASTER des FM-1 bedienen dann den Browser, sein Display und
+  seine Lichter zeigen das Bild aus dem Browser. Der Ton kommt aus dem Browser (Marcus' Entscheidung), der FM-1 schweigt.
+- Beim Verbinden fragt die Seite: mit dem Projekt vom FM-1, mit dem Stand aus dem Browser oder neu beginnen. Die eigenen
+  Samples des FM-1 kommen mit, wenn es welche gibt, und bleiben im Browser (Baustein `data`).
+- Solange die Seite den FM-1 hält, hört und speichert er selbst nichts. Meldet sie sich 5 Sekunden nicht, ist er wieder
+  er selbst.
+- Auf den FM-1 geschrieben wird nur mit AUF DEN FM-1 SPEICHERN: ein Projekt auf einen gewählten Platz, und der FM-1 fragt
+  selbst noch einmal (SEL ja, HOME nein).
+- Eigenes Protokoll in LOOM-8s SysEx-Rahmen (Befehle 48 bis 51, beschrieben in `app/remote.c`), ein Befehl nach dem
+  anderen. `mirror` in `fm1.toml` bleibt aus, es bräuchte 7,8 KB Arbeitsspeicher; das hier braucht 40 Byte.
+- Test: `tests/host/link_page.mjs` (die Seite in Chromium, dahinter als FM-1 dieselbe Firmware ein zweites Mal).
+
 **Startfehler der Browser-Version behoben** (`tools/emu_page.py`): Der Kern brach beim Start oft ab, weil die Abfrage der
 Umgebungsvariablen zufällige Werte bekam. Der Fehler steckt auch im Original (Stand b4e1893).
 
@@ -93,22 +106,22 @@ Gibt es für den Rechner kein fertiges Zig-Paket (Linux auf ARM): `pip install z
 3. **Drei Dateien aus JieLis AC79-SDK** (Tag `AC79NN_SDK_V1.2.1_2023-12-13`, gitee.com) unter
    `SDK/cpu/wl82/tools/`: `uboot.boot`, `cfg_tool.bin`, `cfg/eq_cfg_hw.bin`. Die Prüfsummen stehen in `base/tools/build.py`
    (`SDK_SHA256`). Die Dateien liegen nicht in diesem Repo. Marcus hat sie als `fm1-chip.zip`.
-4. **Bauen:** `UPKR=/pfad/zu/upkr ./build.sh --sdk /pfad/zu/SDK --release 0.1`
+4. **Bauen:** `UPKR=/pfad/zu/upkr ./build.sh --sdk /pfad/zu/SDK --release 0.2`
 
-Ergebnis: `app/build/drift-0.1.fwsc` und `drift-0.1-res.bin` (dieselben Dateien liegen dort auch als `loom-0.1…`, die
+Ergebnis: `app/build/drift-0.2.fwsc` und `drift-0.2-res.bin` (dieselben Dateien liegen dort auch als `loom-0.2…`, die
 braucht der Bau der Seite). Beide müssen denselben Namensanfang haben, sonst findet der Installer die zweite nicht. Immer
 mit `--release` bauen: Eine Entwicklungs-Version mit Diagnose kann für den Programmbereich zu groß sein. Die Nummer ist
-Drifts eigene, der FM-1 zeigt sie unter GLO als `drift-0.1`. Die erste Fassung auf dem Gerät hieß noch 0.90. Ein Update
+Drifts eigene, der FM-1 zeigt sie unter GLO als `drift-0.2`. Die erste Fassung auf dem Gerät hieß noch 0.90. Ein Update
 auf die kleinere Nummer geht, denn verglichen wird nur das Modell.
 
 Gemessen am 1. Januar 2027:
 
 | | LOOM-8 (abd6a6f) | mit Drift | Grenze |
 |---|---|---|---|
-| Programm | 558.624 B | 560.996 B | rund 598.000 B |
-| Arbeitsspeicher | 483.928 B | 483.960 B | 487.168 B, davon 1.520 B Reserve |
+| Programm | 558.624 B | 563.748 B | rund 598.000 B |
+| Arbeitsspeicher | 483.928 B | 484.000 B | 487.168 B, davon 1.520 B Reserve |
 
-**Der Arbeitsspeicher ist die enge Stelle:** rund 1,7 KB sind noch nutzbar.
+**Der Arbeitsspeicher ist die enge Stelle:** rund 1,6 KB sind noch nutzbar.
 
 ### Aufspielen
 `base/tools/fm1_install.py drift-0.1.fwsc` (braucht `mido` und `python-rtmidi`), die `-res.bin` muss daneben liegen.
@@ -131,7 +144,8 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 |---|---|
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
-| Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.572 B, Arbeitsspeicher wie 0.90); am 1. Januar 2027 von 0.90 aus aufgespielt, startet, Projekte und Klänge erhalten; Ton und Bedienung noch nicht bestätigt |
+| Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.572 B, Arbeitsspeicher wie 0.90); am 1. Januar 2027 von 0.90 aus aufgespielt, startet, Projekte und Klänge erhalten; von Marcus bestätigt |
+| Geräte-Fassung drift-0.2 (Bedienfeld für den Browser) | gebaut (563.748 B, Arbeitsspeicher 484.000 B), im Simulator geprüft; am 1. Januar 2027 von 0.1 aus aufgespielt, startet, Projekte und Klänge erhalten; Verbindung mit dem Browser am echten Gerät noch nicht bestätigt |
 | Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zur Originalfirmware |
 
 ## Arbeitsregeln
@@ -149,7 +163,7 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 2. Rückmeldung zum Klang: zu zahm, zu wild oder richtig?
 3. Erledigt am 1. Januar 2027: Änderungen aus LOOM-8 bis abd6a6f übernommen (38 Commits)
 4. Erledigt am 1. Januar 2027: Drift-Einstellung und letzter Stand bleiben nach dem Ausschalten erhalten (auf
-   dem FM-1 aufgespielt, dort noch nicht bestätigt)
+   dem FM-1 bestätigt)
 5. Bedienung und Display vereinfachen
 6. Presets für Analog-Chords mit Echo und Wavetable-Flächen
 7. Browser-Tests ins Repo übernehmen

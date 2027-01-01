@@ -2525,10 +2525,14 @@ static volatile uint32_t tk_keys;           /* (tick -> main loop) the keys down
 static uint32_t tk_mine;                    /* (main loop) the keys held whose note the tick plays (KM_PLAY's) */
 static uint32_t tk_miss, tk_fast;           /* (host) presses the tick played wrongly / played at once */
 static int key_plays(int k, int *tr, int *nt);
+/* the browser version holds the FM-1 as its panel (remote.c) */
+static volatile uint8_t rm_on;
+static uint32_t rm_heard, rm_sent;          /* plat_ms of the page's last word, of the last report to it */
+static int32_t rm_enc[NE];                  /* the turns not told yet */
 void app_tick(void)
 {
     static uint32_t was;
-    uint32_t now = plat_keys(), ch = now ^ was;
+    uint32_t now = rm_on ? 0u : plat_keys(), ch = now ^ was;   /* (held by the page: its keys, not ours) */
     was = now;
     for (int k = 0; ch; k++, ch >>= 1) {
         uint16_t r;

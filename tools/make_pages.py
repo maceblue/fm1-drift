@@ -260,6 +260,23 @@ def backup_tools(conf=None):
                                 {"NAME": "LOOM-8", "EXTRAS_JS": both_extras(), "EXTRA": note, "TERMINAL": terminal})
 
 
+def link_lib():
+    """the browser version's FM1 (app/web/emu/link.js, a real FM-1 connected): one function with fm1-base's
+    web/fm1ports.js, app/web/samples/loom_samples.js (seekLink: the FM-1 found as the samples page finds it), the backup
+    page's protocol (PB) and its Link, and the standard build's EXTRAS (the sample bank, one project of a backup)"""
+    page = backup_tools()["backup/index.html"]
+    m = re.search(r"// --- backup protocol: begin[^\n]*\n(.*?)// --- backup protocol: end", page, re.S)
+    k = re.findall(r"^// one MIDI in/out pair with a SysEx queue.*?^\}\n", page, re.S | re.M)
+    if not m or len(k) != 1 or "const PB = " not in m.group(1):
+        raise SystemExit("link_lib: base/web/backup/index.html: no backup protocol markers or no one Link class")
+    own = strip_module((SRC / "app" / "web" / "samples" / "loom_samples.js").read_text(encoding="utf-8"))
+    ex = "\n".join((SRC / "app" / "web" / "backup" / f).read_text(encoding="utf-8") for f in ("parts.js", "extras.js"))
+    return ("const FM1 = (() => {\n" + base_site.ports_js() + "\n" + own + "\n" + m.group(1) +
+            "const EXTRAS = (() => {\n" + ex + "\n})();\nconst QLink = (() => {\n" + k[0] + "return Link;\n})();\n" +
+            "return { PB, SAMPLES: EXTRAS[0], PARTS: EXTRAS.parts, QLink, seekLink, pack7, unpack7, parseHeader, " +
+            "isFactory, BANK_HDR };\n})();\n")
+
+
 def export_lib(backup_page=None):
     """the export page's /*LIB*/ (its "Read from the FM-1"): one function, USB, holding fm1-base's web/fm1ports.js and
     app/web/samples/loom_samples.js (seekLink, notFound: LOOM-8 found as the samples page finds it), the backup page's

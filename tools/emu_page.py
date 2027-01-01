@@ -77,6 +77,11 @@ def main():
     if "end" in parts:
         page = once(page, "</main>", parts["end"] + "\n</main>", "</main>")
     PAGE.write_text(page)
+    # a real FM-1 connected: link.js after the code it shares with the backup and samples pages (one file: a page opened
+    # from a file has no other way to them)
+    import make_pages
+    (PAGE.parent / "fm1_link.js").write_text("// made by tools/emu_page.py (make_pages.py link_lib, app/web/emu/link.js)\n" +
+                                             make_pages.link_lib() + PARTS.with_name("link.js").read_text())
     # the worklet's answer to "how many environment variables": none. fm1-base's stub said yes and wrote no numbers, so
     # the wasm's C library read what was on its stack and, more often than not, ended the program at its first getenv
     # (engine.c work_enabled): the page said "On." and stayed black

@@ -6,6 +6,8 @@
 // only on the panel. A control reached with Tab keeps Space and Enter for itself (it presses that control); one
 // clicked with the mouse or a finger does not, so Space stays PLAY after playing the panel with the mouse.
 
+import { link, linkMessage } from "./fm1_link.js";   // a real FM-1 connected (link.js, put together by tools/emu_page.py)
+
 // the projects the page kept before it was fm1-base's (its own key), moved to fm1-base's page's key once
 const OLD_STORE = "xy-emu-store", STORE = "loom-emu-store";
 function moveStore() {
@@ -72,4 +74,6 @@ export function attach(ctx) {
   tips();
   keyboard();
   stopped(ctx);
+  link(ctx);
 }
+export function message(m) { linkMessage(m); }
