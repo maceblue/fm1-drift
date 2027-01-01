@@ -1,0 +1,28 @@
+# Large type is on by default (Drift; app/pages.c LARGE_DEF), on an FM-1 where neither it nor the theme was ever set:
+# another theme keeps it, turned off it stays off, also after a restart
+wait 300
+expect large 1
+tap GLO
+tap SEL
+wait 100
+expect rowval LARGE_TYPE on
+shot default.png
+row THEME
+turn ALGO 1
+wait 100
+expect large 1
+row LARGE TYPE
+turn ALGO -1
+wait 100
+expect large 0
+expect rowval LARGE_TYPE off
+row THEME
+turn ALGO 1
+wait 100
+expect large 0
+tap HOME
+tap SAVE
+wait 500
+reboot
+wait 300
+expect large 0

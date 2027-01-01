@@ -60,6 +60,11 @@ verzögert. Im Simulator läuft sie nur auf den Befehl `bootanim` (Test: `tests/
 - Das Projektformat bleibt 40: Die Werte liegen hinter der Marke `DRF1` im ungenutzten Drum-Kit der WEAVE-Spur. Ältere
   Projekte laden wie bisher (Drift aus), und LOOM-8 kann Drift-Projekte weiter öffnen. Test: `tests/scenarios/keepplace.xy`.
 
+**Große Schrift ab Werk** (`app/pages.c`: LARGE_DEF): LARGE TYPE (GLO, SEL, SETTINGS) ist eingeschaltet, solange weder die
+Schriftgröße noch THEME je verstellt wurde. Nach einem Update gilt das auch für vorhandene Projekte. Wer eines davon schon
+verstellt hat, behält seine Einstellung. Die Szenarien der Tests laufen weiter in kleiner Schrift (`LOOM_SMALL_TYPE=1`),
+nur `tests/scenarios/largetype.xy` nicht.
+
 **FM-1 als Bedienfeld der Browser-Version** (`app/web/emu/app.js`)
 - Mit der Firmware [RemoteFM1](https://github.com/Quixotic7/RemoteFM1): alle Tasten, Drehregler und MASTER, Bild und
   Lichter zurück zum Gerät. Ton kommt aus dem Computer.

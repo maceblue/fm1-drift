@@ -1670,7 +1670,7 @@ Press **GLO**, press **SEL** and choose SETTINGS. These belong to the FM-1, so t
 | OTHER CHANS | **play selected**, ignore | What channels without a track do |
 | LIGHTS | off, **on**, keys | Which keys and buttons glow |
 | THEME | tape deck, blueprint, **b/w** | The screen's colors |
-| LARGE TYPE | on, **off** | Bigger text |
+| LARGE TYPE | **on**, off | Bigger text |
 | SHOW MODULATION | **on**, off | Shows what LFOs and envelopes do to the knobs |
 | AUTOSAVE | **on**, off | Saves by itself when you stop |
 | LOOP THROWS | **back in time**, where it left | Where a track goes after a stutter, a repeat or a fade |
