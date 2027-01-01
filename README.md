@@ -33,7 +33,8 @@ Drück **SEQ**, dann **SEL**. Drift steht ganz oben in der Liste: **SELECT** wä
 | NEW DRIFT NOW | Sofort eine neue Variation |
 | KEEP DRIFT | Schreibt die Variation fest ins Pattern (**HOME** + **REC** macht das rückgängig) |
 
-Die Drift-Einstellung wird noch nicht mit dem Projekt gespeichert: Sie geht beim Ausschalten des FM-1 verloren.
+Die Drift-Einstellung wird mit dem Projekt gespeichert. Nach dem Einschalten bist du wieder da, wo du aufgehört hast:
+dieselbe Seite, Spur und Szene.
 
 ### Dein FM-1 als Bedienfeld der Browser-Version
 
@@ -44,10 +45,10 @@ auf der Seite **FM-1 verbinden** und erlaube MIDI.
 ## Status
 
 - **Browser-Version**: funktioniert und wurde auch schon von einem echten FM-1 aus gespielt.
-- **Firmware für den FM-1**: läuft auf einem echten FM-1. Drift 0.90 wurde mit dem Installationsprogramm für die
-  Kommandozeile (`base/tools/fm1_install.py`) über RemoteFM1 0.4.1 aufgespielt. Es spielt ohne Knackser, Regler und
-  Tasten funktionieren. Ausprobiert ist es bisher auf einem Gerät. Dort noch nicht getestet: der Web-Installer,
-  Bluetooth, USB-Audio und stundenlanges Spielen.
+- **Firmware für den FM-1**: läuft auf einem echten FM-1. Die Fassung vor 0.1 wurde dort mit dem Installationsprogramm für
+  die Kommandozeile (`base/tools/fm1_install.py`) über RemoteFM1 0.4.1 aufgespielt. Sie spielt ohne Knackser, Regler und
+  Tasten funktionieren. Version 0.1 ist bisher nur im Simulator geprüft. Auf dem Gerät noch nicht getestet: der
+  Web-Installer, Bluetooth, USB-Audio und stundenlanges Spielen.
 
 Installiere es auf eigene Gefahr und mach vorher ein Backup. Der Installer kann die Firmware von M-VAVE zurückspielen.
 Startet der FM-1 nicht mehr, [holt ein Mac sie per USB zurück](docs/MANUAL.md#recover-an-fm-1-that-wont-start) (englisch).

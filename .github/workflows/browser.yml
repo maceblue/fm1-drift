@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERSION: "0.90"     # Drift's own number, not one of LOOM-8's
+  VERSION: "0.1"      # Drift's own number, not one of LOOM-8's
 
 jobs:
   build:
