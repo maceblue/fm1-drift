@@ -103,19 +103,26 @@ Gemessen am 1. Januar 2027:
 `base/tools/fm1_install.py loom-0.90.fwsc` (braucht `mido` und `python-rtmidi`), die `-res.bin` muss daneben liegen.
 `--info` zeigt nur, was auf dem Gerät läuft.
 
+Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 tools/loom_samples.py factory`.
+
+- Vorher Chrome und alle MIDI-Programme ganz beenden. Antwortet der FM-1 nicht, neu starten und neu anstecken.
+- Auf dem Mac (macOS 15.3.1, Python 3.13.7) blieb `python-rtmidi` beim Empfangen einmal hängen. Der Starter
+  `sicher_starten.py` (auf Marcus' Mac in `Documents/fm1-drift/fm1-aufspielen`, nicht im Repo) umgeht das.
+- Der Installer auf remotefm1.com lehnt Drift ab, weil das Paket für ihn zu groß ist.
+
 ## Testen
 
 - `sh tests/host/seq_test.sh`: Sequencer, mit eigenem Drift-Test
 - `tests/scenarios/drift.xy`: Bedienung von Drift im Simulator (`./build.sh --host`)
 - Update-Ablauf: `base/tests/ota_test.c`, `ldr_test.c`, `boot_pack_test.sh`
-- 12 Szenarien schlugen in unserer Umgebung auch ohne unsere Änderungen fehl (unter anderem `samples`, `slicespage`,
-  `upload`). Das sind keine Drift-Fehler.
+- `tests/run_tests.sh`: alle 312 Prüfungen bestanden (b215623)
 
 | Stand | Ergebnis |
 |---|---|
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Bedienung über den echten FM-1 | von Marcus bestätigt |
-| Geräte-Fassung | gebaut, Update nur simuliert, **noch nie auf einem echten FM-1 gelaufen** |
+| Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
+| Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zu RemoteFM1 |
 
 ## Arbeitsregeln
 
@@ -128,7 +135,7 @@ Gemessen am 1. Januar 2027:
 
 ## Nächste Schritte
 
-1. Geräte-Fassung auf dem FM-1 testen: Drift auf mehreren Spuren auf 100 %, auf Knackser und Aussetzer achten
+1. Erledigt am 1. Januar 2027: Geräte-Fassung auf dem FM-1 getestet
 2. Rückmeldung zum Klang: zu zahm, zu wild oder richtig?
 3. Erledigt am 1. Januar 2027: Änderungen aus LOOM-8 bis abd6a6f übernommen (38 Commits)
 4. Drift-Einstellung mit dem Projekt speichern (geht bisher beim Ausschalten verloren)
