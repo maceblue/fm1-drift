@@ -10,6 +10,9 @@
 #   tests/run_tests.sh
 set -u
 cd "$(dirname "$0")/.."
+# the scenarios are written for small type, LOOM-8's default: the simulator starts with it (app/pages.c LARGE_DEF).
+# largetype.xy alone runs with Drift's own default, large type on
+export LOOM_SMALL_TYPE=1
 CC="${CC:-cc}"
 PY="${PYTHON:-python3}"
 export AC79_SDK="${AC79_SDK:-$HOME/fw-AC79_AIoT_SDK}"   # the package's SDK files, as ./build.sh
@@ -126,7 +129,11 @@ fi
 for s in tests/scenarios/*.xy; do
     n=$(basename "$s" .xy)
     rm -rf "$B/scenarios/$n" && mkdir -p "$B/scenarios/$n"
-    run "scenario-$n" $B/host/loom_host "$s" "$B/scenarios/$n"
+    if [ "$n" = largetype ]; then
+        run "scenario-$n" env -u LOOM_SMALL_TYPE $B/host/loom_host "$s" "$B/scenarios/$n"
+    else
+        run "scenario-$n" $B/host/loom_host "$s" "$B/scenarios/$n"
+    fi
 done
 run audition-plain "$PY" tests/host/audition_same.py "$B/scenarios/audition"
 # the WAV export page's render in the browser build: the fixture's backup (export_fixture.xy) restored, its song and a
