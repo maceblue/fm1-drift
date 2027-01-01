@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: MPL-2.0
+# Drift's website (README.md): the browser version and the installer with the FM-1's firmware, built from the branch
+# drift and published on GitHub Pages: https://maceblue.github.io/fm1-drift/. Settings > Pages > Source must be
+# "GitHub Actions". After new work on drift: Actions > Website > Run workflow. A pull request builds it without publishing.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/browser.yml, tools/drift_site.py]
+  pull_request:
+    paths: [.github/workflows/browser.yml, tools/drift_site.py]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERSION: "0.90"     # Drift's own number, not one of LOOM-8's
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: main
+      - uses: actions/checkout@v7
+        with:
+          ref: drift
+          path: drift
+          submodules: recursive
+      - name: Tools
+        working-directory: drift
+        run: |
+          set -euo pipefail
+          # the fonts' OpenType features (base/tools/gen_font.py): Pillow's raqm, which loads the system's FriBiDi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libfribidi0
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet Pillow numpy fonttools
+          "$RUNNER_TEMP/venv/bin/python" -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm'"
+          echo "PYTHON=$RUNNER_TEMP/venv/bin/python" >> "$GITHUB_ENV"
+          # Zig and the package's three SDK files, pinned and checked in base/tools/toolchain.lock
+          base/tools/setup_toolchain.sh --only zig,ac79-sdk
+          # the compiler and the packer, the same as release.yml's
+          TC_VER=23.1.8-4
+          TC_TAR=pi32v2-llvm-$TC_VER-linux-x64.tar.xz
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$TC_TAR" \
+            "https://github.com/jvitkauskas/pi32v2-llvm/releases/download/pi32v2-$TC_VER/$TC_TAR"
+          echo "9139a1a850f2af8a25539ebe57a7aa9e8c43c4de681c036d83037bd9eac4d9f4  $RUNNER_TEMP/$TC_TAR" | sha256sum -c -
+          mkdir -p "$HOME/.pi32v2-llvm"
+          tar -xJf "$RUNNER_TEMP/$TC_TAR" -C "$HOME/.pi32v2-llvm"
+          ln -sfn "pi32v2-llvm-$TC_VER-linux-x64" "$HOME/.pi32v2-llvm/current"
+          cargo install --quiet --locked --git https://github.com/exoticorn/upkr --rev a9e56d9d50d1f64cab7590f2c584a12b173e7715 --root "$RUNNER_TEMP/upkr" upkr
+          echo "UPKR=$RUNNER_TEMP/upkr/bin/upkr" >> "$GITHUB_ENV"
+      - name: The firmware, checked
+        working-directory: drift
+        run: |
+          set -euo pipefail
+          ./build.sh --sdk "$PWD/base/.toolchain/ac79-sdk" --release "$VERSION"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+          sh tests/host/seq_test.sh
+      - name: The browser version and the site
+        run: |
+          set -euo pipefail
+          (cd drift && ./build.sh --web --release "$VERSION")
+          "$PYTHON" main/tools/drift_site.py drift "$VERSION" site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

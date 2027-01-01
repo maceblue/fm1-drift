@@ -1,37 +1,84 @@
-# LOOM-8 for the M-VAVE FM-1
+# FM-1 Drift
 
-LOOM-8 turns the M-VAVE FM-1 into a pocket groovebox: eight instrument tracks, each in its own colour, on
-fourteen engines (nine synths: knit, rayon, jacquard, bellows, cane, voile, lace, tartan and acid, a TB-303; a sample player, a break slicer, a grain cloud, a drum kit, and MIDI out to drive another synth), 176 factory presets and 64 of your own; a sequencer of up to 256 steps with step tricks and parameter locks; players (arp,
-strum, hold); weave, which crosses two patterns (bar by bar, step by step, or one's rhythm with the other's
-notes); throws (momentary effects); a conductor track that moves the song through a progression; two
-send-effect tracks (the reverb with lush, lush S and the PlayStation's reverbs among its modes), a mixer with EQ
-and a compressor on the master, scenes and a song. MIDI over USB, Bluetooth and the TRS jack. Built on
-[fm1-base](https://github.com/charlesvestal/fm1-base) and [felucca-bsp](https://github.com/hugelton/felucca-bsp),
-from [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita (Hügelton Instruments), with X0X's sequencer
-discipline and Polly's menu paradigm.
+Firmware for the M-VAVE FM-1 whose patterns vary by themselves and stay in key. Drift is built on
+[LOOM-8](https://github.com/charlesvestal/fm1-loom), a pocket groovebox by Charles Vestal and contributors, and
+adds gentle, harmonic variation to its sequencer.
 
-- **Read the manual**: [docs/MANUAL.md](docs/MANUAL.md), with a ten-minute quick start, worked examples, and a cheat sheet of every page and setting
-- **Try it in your browser** (no FM-1 needed): <https://charlesvestal.github.io/fm1-loom/emu/>
-- **Install it** (Chrome or Edge, with the FM-1 plugged in): <https://charlesvestal.github.io/fm1-loom/install/>
-- **LOOM-8 SD**, for samples from a card: <https://charlesvestal.github.io/fm1-loom/install/card/>. It needs a FAT32 card of 32 GB or less, in the m-card mod or as a USB drive.
-- **Download the firmware file**: [releases](https://github.com/charlesvestal/fm1-loom/releases)
+**[Play Drift in your browser](https://maceblue.github.io/fm1-drift/)** (no FM-1 needed; Chrome or Edge recommended).
+The page also has a button to **[install Drift on your FM-1](https://maceblue.github.io/fm1-drift/install/)**; read
+[Status](#status) first.
 
-Installing is at your own risk, though it's hard to get stuck: the web installer can put M-VAVE's
-firmware back, and an FM-1 that keeps crashing starts in a safe mode.
+## What Drift does
 
-Your projects and presets can be backed up to a computer and put back (the site's Backup page). Preset packs, and
-Juno-106 or Prophet-5 banks of your own turned into knit sounds, go onto the FM-1 from the site's Presets page. Your
-own samples and wavetables (Serum or Vital WAVs, for jacquard) load on the Samples page, or with
-`tools/loom_samples.py` (see the manual).
+Drift varies a pattern while it plays. Each variation starts from the notes you wrote, so the pattern never wanders
+off for good.
+
+- **Melodies**: at 100 % about 30 % of the notes change, at 40 % about 12 %. Strong beats go to chord tones, the others
+  to notes of the conductor's scale. The first step stays as it is, and in a chord only the top note moves.
+- **Drums**: kick, snare and clap stay. Hi-hat, shaker and conga vary, with quiet ghost snares added.
+- **Not your key?** If a pattern doesn't fit the conductor's key, Drift uses only the notes the pattern already has.
+
+Slice tracks, tracks with the Random player, and the track the conductor takes its chords from don't drift.
+
+### Using it
+
+Press **SEQ**, then **SEL**. Drift is at the top of the list: **SELECT** picks the row, **ALGORITHM** changes the value.
+
+| Row | What it does |
+|---|---|
+| DRIFT | How much the track varies, from off to 100 % |
+| NEW DRIFT EVERY | How often a new variation comes: every 1, 2, 4 or 8 loops, or never |
+| NEW DRIFT NOW | A new variation right away |
+| KEEP DRIFT | Writes the variation into the pattern (**HOME** + **REC** undoes it) |
+
+The Drift setting isn't saved with the project yet: it is lost when the FM-1 is switched off.
+
+### Your FM-1 as the browser version's panel
+
+With [RemoteFM1](https://github.com/Quixotic7/RemoteFM1) running on the FM-1, its keys, buttons and knobs play the
+browser version, and its screen and lights follow along. The sound comes from the computer. Press **Connect FM-1** on
+the page and allow MIDI.
+
+## Status
+
+- **Browser version**: works, and has been played from a real FM-1.
+- **Firmware for the FM-1**: builds and passes its tests in a simulator, but **has not run on a real FM-1 yet**. Install
+  it at your own risk, and back up first. The installer can put M-VAVE's firmware back. If the FM-1 no longer starts,
+  [a Mac can recover it over USB](docs/MANUAL.md#recover-an-fm-1-that-wont-start).
+
+## What comes from LOOM-8
+
+Eight tracks on fourteen engines (synths, a TB-303, samples, a drum kit, MIDI out), a sequencer of up to 256 steps with
+parameter locks, players, a conductor track for chord progressions, effects, a mixer, scenes and a song. All of it is in
+[LOOM-8's manual](docs/MANUAL.md), with a ten-minute quick start.
 
 ## Building and testing
 
-LOOM-8 is an app (`app/`) on fm1-base, a git submodule (`base/`): clone with `--recursive`. See `BUILDING.md`.
-`tests/run_tests.sh` runs everything on the host, silently (the audio goes to WAV files). `LICENSING.md` says
-where the code comes from. LOOM-8 is GPL-3.0-only as a whole (`COPYING`), for its acid engine and 909 models; most of its files are
-MPL-2.0 (`LICENSE`), each on its own.
+Drift's source is in the branch [`drift`](https://github.com/maceblue/fm1-drift/tree/drift); `main` follows LOOM-8.
+
+```
+git clone --recursive -b drift https://github.com/maceblue/fm1-drift
+cd fm1-drift
+base/tools/setup_toolchain.sh --only zig
+./build.sh --web
+```
+
+This builds the browser version in `app/build/emu/`. It needs Python 3 with Pillow (with raqm), numpy and fonttools.
+[PROJEKT.md](https://github.com/maceblue/fm1-drift/blob/drift/PROJEKT.md) (in German) has the firmware build, the tests
+and the next steps, and [BUILDING.md](BUILDING.md) is LOOM-8's own guide.
+
+The website is built from `drift` and published by the workflow
+[Website](https://github.com/maceblue/fm1-drift/actions/workflows/browser.yml) (`tools/drift_site.py`). After new work
+on `drift`, start it there with **Run workflow**.
+
+## License
+
+As a whole GPL-3.0-only ([COPYING](COPYING)), like LOOM-8; most files are MPL-2.0 ([LICENSE](LICENSE)), each on its own.
+[LICENSING.md](LICENSING.md) says where the code comes from.
 
 ## Credits
+
+Drift is built on LOOM-8. These are LOOM-8's credits:
 
 The platform: fm1-base and felucca-bsp (MPL-2.0), from Felucca by Leo Kuroshita (Hügelton Instruments), with his
 permission (felucca-bsp#4). cane and voile: Mutable Instruments Braids by Emilie Gillet (MIT). acid: X0X's 303, from Open303 by Robin Schmidt (MIT), with jc303's Devilfish ranges by midilab (GPL-3.0) and dm-Rat's RAT drive by Dave Mollen (GPL-3.0). The reverb's PlayStation modes: PSXVerb (MIT); lush and lush S after Jon Dattorro's plate (the same design as Mutable Instruments' Clouds and Rings reverbs); shimmer after Chordism. The gate: Open-XY's Trance Gate (MIT). The x drums: after MACHINEDRUM by Omodaka9375 (MIT); sophie: Sophie by Matt Estela (MIT); clang: digisophie (MIT). The factory breaks: free loops by u/FCTRYBEATS,
