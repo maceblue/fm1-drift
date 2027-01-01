@@ -18,13 +18,14 @@ from pathlib import Path
 REPO = "https://github.com/maceblue/fm1-drift"
 LOOM = "https://github.com/charlesvestal/fm1-loom"
 MANUAL_RECOVER = "../manual/#recover-an-fm-1-that-wont-start"
-NOT_YET = ("<strong>Not tried on a real FM-1 yet.</strong> This firmware builds and passes its tests in a simulator, "
-           "but nobody has run it on an FM-1 so far. Install it at your own risk.")
+TRIED = ("<strong>Runs on a real FM-1.</strong> Drift 0.90 plays there without crackles, and its knobs and keys work. "
+         "It has been tried on one FM-1 so far, so install it at your own risk and back up first.")
+LOGO = Path(__file__).resolve().parents[1] / "docs" / "drift"     # logo.svg, icon.svg: the start animation's threads
 
 BUTTON = f"""<section class="drift-install" aria-labelledby="drift-install-h">
   <h2 id="drift-install-h" class="sr">Install Drift on an FM-1</h2>
   <a class="drift-go" href="../install/">Install on your FM-1</a>
-  <p>{NOT_YET}</p>
+  <p>{TRIED}</p>
 </section>
 """
 BUTTON_CSS = """<style>
@@ -33,6 +34,7 @@ BUTTON_CSS = """<style>
 .drift-go { background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: .6rem 1.4rem;
             font-weight: 600; text-decoration: none; }
 .drift-go:hover { text-decoration: underline; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .drift-go:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 </style>
 """
@@ -56,7 +58,8 @@ def main(drift, version, out):
     changelog.line = lambda rel, v: (
         f'<p class="which" lang="en">This installs Drift <strong>{v}</strong>, built from '
         f'<a href="{REPO}/tree/{sha}">{sha[:7]}</a>.</p>\n'
-        f'  <p class="note" lang="en">{NOT_YET} If the FM-1 doesn\'t start afterwards, a Mac can put the stock firmware '
+        f'  <p class="note" lang="en">{TRIED} That FM-1 got Drift from the '
+        f'command-line installer; this page\'s installer has only been tested in simulation. If the FM-1 doesn\'t start afterwards, a Mac can put the stock firmware '
         f'back over USB: <a href="{MANUAL_RECOVER}">read how</a> before you install.</p>')
     changelog.latest = lambda rel, v, repo: ""
     changelog.page = lambda rel, repo, style: "<html><head></head><body></body></html>"   # (not kept: below)
@@ -66,11 +69,18 @@ def main(drift, version, out):
 
     def dressed(page, here):
         page = dress(page, here)
-        page = swap(page, "</span>LOOM-8</a>", "</span>Drift</a>")
+        up = "../" * here.count("/")
+        page, n = re.subn(r'<span class="lm-threads".*?</span>LOOM-8</a>',
+                          f'<img class="drift-logo" src="{up}drift/logo.svg" alt="Drift" width="185" height="52"></a>', page)
+        if n != 1:
+            raise SystemExit(f"drift_site: {here or 'index'}: {n} names in the header, not one")
+        page = swap(page, "</head>", f'<link rel="icon" type="image/svg+xml" href="{up}drift/icon.svg">\n'
+                    "<style>.lm-top .drift-logo { display: block; width: auto; height: 52px; }</style>\n</head>")
         return swap(page, '<nav aria-label="LOOM-8">', '<nav aria-label="Drift">')
     make_pages.dress = dressed
     make_pages.main(drift / "app" / "build" / f"loom-{version}.fwsc", version, out)
     shutil.rmtree(out / "changes")
+    shutil.copytree(LOGO, out / "drift")
 
     # the presets page is the one make_pages.py leaves without the site's header
     f = out / "presets" / "index.html"
@@ -103,7 +113,7 @@ def main(drift, version, out):
     page = swap(page, "<title>LOOM-8 in the browser</title>", "<title>Drift for the FM-1, in the browser</title>")
     page = swap(page, "Play LOOM-8, a pocket groovebox firmware", "Play Drift, a groovebox firmware whose patterns vary by themselves, built on LOOM-8,")
     page = swap(page, "<h1>LOOM-8</h1>\n  <p>a pocket groovebox for the FM-1, in the browser: the same code the FM-1 runs</p>\n</header>\n",
-                f'<h1>Drift</h1>\n  <p>patterns that vary by themselves and stay in key, on <a href="{LOOM}">LOOM-8</a> for the FM-1. '
+                f'<h1 class="sr">Drift</h1>\n  <p>Patterns that vary by themselves and stay in key, on <a href="{LOOM}">LOOM-8</a> for the FM-1. '
                 f'Press SEQ, then SEL: Drift is at the top. <a href="{REPO}#readme">About Drift</a></p>\n</header>\n' + BUTTON)
     page = swap(page, "what you hear is LOOM-8 running", "what you hear is Drift running")
     page = swap(page, "`LOOM-8 uses ", "`Drift uses ")
