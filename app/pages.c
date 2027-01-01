@@ -165,18 +165,24 @@ static const theme_t THEMES[] = {
 #define THEME_BW 2
 #define THEME_SET 0x80u                               /* rsv[1]: a theme picked since 0.11 (before: 0 the default, then the
                                                        * tape deck, now b/w; 1 and 2 as they were) */
-#define LARGE_TYPE 0x40u                              /* rsv[1] with THEME_SET: large type (Setup > SEL > LARGE TYPE) */
+#define LARGE_TYPE 0x40u                              /* rsv[1] with THEME_SET: large type (Setup > SEL > LARGE TYPE); without
+                                                       * THEME_SET (neither was ever set) LARGE_DEF, on: Drift's default */
+#if defined(PLAT_HOST) && !defined(PLAT_WEB)
+#define LARGE_DEF (!getenv("LOOM_SMALL_TYPE"))        /* (the scenarios written for small type: tests/run_tests.sh) */
+#else
+#define LARGE_DEF 1
+#endif
 static int theme_ix(void)
 {
     uint32_t v = proj.rsv[1];
     return (int)(v & THEME_SET ? (v & 0x3Fu) % NTHEMES : v % NTHEMES ? v % NTHEMES : THEME_BW);
 }
+static int large_type(void) { return proj.rsv[1] & THEME_SET ? (proj.rsv[1] & LARGE_TYPE) != 0 : LARGE_DEF; }
 static void theme_step(int d)
 {
-    proj.rsv[1] = (uint8_t)(THEME_SET | (proj.rsv[1] & THEME_SET ? proj.rsv[1] & LARGE_TYPE : 0u) |
+    proj.rsv[1] = (uint8_t)(THEME_SET | (large_type() ? LARGE_TYPE : 0u) |
                             (uint32_t)(theme_ix() + (int)NTHEMES + d) % NTHEMES);
 }
-static int large_type(void) { return (proj.rsv[1] & (THEME_SET | LARGE_TYPE)) == (THEME_SET | LARGE_TYPE); }
 static void large_type_set(int on)
 {
     proj.rsv[1] = (uint8_t)(THEME_SET | (on ? LARGE_TYPE : 0u) | (uint32_t)theme_ix());
