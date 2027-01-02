@@ -40,7 +40,7 @@ dieselbe Seite, Spur und Szene.
 
 Läuft auf deinem FM-1 Drift 0.2 oder neuer, spielst du die Browser-Version mit seinen Reglern und Tasten, und sein
 Display und seine Lichter gehen mit. Der Ton kommt dabei aus dem Browser. Öffne die Seite in Chrome oder Edge, schalte
-ein und drück **FM-1 verbinden**. Dann wählst du, womit du weitermachst: mit dem Projekt vom FM-1, mit dem Stand aus dem
+ein und wähl in der Abfrage **FM-1 verbinden**. Dann wählst du, womit du weitermachst: mit dem Projekt vom FM-1, mit dem Stand aus dem
 Browser oder ganz neu. Auf den FM-1 geschrieben wird nur, wenn du **Auf den FM-1 speichern** drückst und es am Gerät
 bestätigst.
 
