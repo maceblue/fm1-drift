@@ -102,7 +102,7 @@ value="off"> Aus</label>
       <li><b>KEEP DRIFT</b>: schreibt die Variation fest ins Pattern. <b>HOME</b> + <b>REC</b> macht das rückgängig.</li>
     </ul>
     <p>Drift geht immer von den Noten aus, die du geschrieben hast. Melodien bleiben in der Tonart, Kick, Snare und Clap bleiben, wie sie sind.</p>
-    <p><b>Mit deinem FM-1 spielen:</b> Läuft auf ihm Drift 0.2 oder neuer, schließ ihn per USB an, schalte hier ein und drück „FM-1 verbinden“ (in Chrome oder Edge). Dann bedienst du diese Seite mit seinen Reglern und Tasten, der Ton kommt aus dem Browser.</p>
+    <p><b>Mit deinem FM-1 spielen:</b> Läuft auf ihm Drift 0.2 oder neuer, schließ ihn per USB an, schalte hier ein und wähl in der Abfrage „FM-1 verbinden“ (in Chrome oder Edge). Dann bedienst du diese Seite mit seinen Reglern und Tasten, der Ton kommt aus dem Browser.</p>
   </div>
   <div>
     <h2>Knöpfe</h2>
