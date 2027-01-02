@@ -18,20 +18,22 @@ let bad = 0;
 const check = (ok, what) => { console.log(`  ${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) bad++; };
 
 const TYPES = { ".js": "text/javascript", ".html": "text/html", ".wasm": "application/wasm" };
+let maxAge = 0, swap = (f, t) => t;                   // (a kept copy, another version: the test of that below)
 const server = createServer((q, r) => {
   const f = join(dir, q.url.split("?")[0].replace(/\/$/, "/index.html"));
   if (!existsSync(f)) { r.writeHead(404); r.end(); return; }
-  r.writeHead(200, { "content-type": TYPES[extname(f)] || "text/plain" });
-  r.end(readFileSync(f));
+  const old = swap(f, "") || f.endsWith("index.html") ? Buffer.from(swap(f, readFileSync(f, "utf8"))) : readFileSync(f);
+  r.writeHead(200, { "content-type": TYPES[extname(f)] || "text/plain", ...(maxAge ? { "cache-control": `max-age=${maxAge}` } : {}) });
+  r.end(old);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const made = readFileSync(join(dir, "fm1_link.js"), "utf8"), lib = made.slice(0, made.indexOf("// SPDX-License-Identifier", made.indexOf("return { PB, SAMPLES")));
 
 // the FM-1, in the page before its own scripts
-function fakeFM1({ lib, old }) {
+function fakeFM1({ lib, old, dead }) {
   const { PB, SAMPLES } = new Function(lib + "\nreturn FM1;")();
-  const dev = window.dev = { saves: [], sel: true, dead: false, lights: 0 };
+  const dev = window.dev = { saves: [], sel: true, dead, lights: 0, asked: 0 };
   let ex, mem;
   const input = Object.assign(new EventTarget(), { id: "i", name: "LOOM-8 FM-1", state: "connected", onmidimessage: null, open: async () => {} });
   const say = (bytes) => setTimeout(() => {
@@ -107,17 +109,21 @@ function fakeFM1({ lib, old }) {
       drain();
     }, 5);
   })();
-  navigator.requestMIDIAccess = async () => { await on; return { inputs: new Map([["i", input]]), outputs: new Map([["o", output]]), onstatechange: null }; };
+  navigator.requestMIDIAccess = async () => { dev.asked++; await on; return { inputs: new Map([["i", input]]), outputs: new Map([["o", output]]), onstatechange: null }; };
   window.devOn = on;
 }
 
 const b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
-async function open({ old = false, lang = "" } = {}) {
-  const page = await (await b.newContext({ viewport: { width: 1000, height: 1000 }, deviceScaleFactor: shots ? 2 : 1 })).newPage();
+async function open({ old = false, dead = false, lang = "", allowed = false, may = "denied" } = {}) {
+  const ctx = await b.newContext({ viewport: { width: 1000, height: 1000 }, deviceScaleFactor: shots ? 2 : 1 });
+  if (allowed) await ctx.grantPermissions(["midi", "midi-sysex"], { origin: url });
+  const page = await ctx.newPage();
   page.errs = [];
   page.on("pageerror", (e) => page.errs.push(e.message));
   if (lang) await page.addInitScript((l) => document.addEventListener("DOMContentLoaded", () => { document.documentElement.lang = l; }), lang);
-  await page.addInitScript(fakeFM1, { lib, old });
+  // (what the browser would say about MIDI: refused, so that only the click connects, unless the test wants it)
+  if (!allowed) await page.addInitScript((state) => { navigator.permissions.query = async () => ({ state }); }, may);
+  await page.addInitScript(fakeFM1, { lib, old, dead });
   await page.goto(url);
   await page.evaluate(() => window.devOn);
   await page.click("#go");
@@ -151,6 +157,97 @@ const B = { GLO: 5, HOME: 6, PLAY: 10 };
   check(await until(p, () => /0\.2/.test(document.querySelector("#fm1-said").textContent)), `an older Drift: ${await said(p)}`);
   check(await p.evaluate(() => !document.querySelector("dialog")), "no question then");
   await p.context().close();
+}
+{ // MIDI allowed already: asked at switching on, without a click
+  const p = await open({ allowed: true });
+  check(await until(p, () => document.querySelector("dialog[open] #fm1-from-browser")), "asked at switching on");
+  check(await p.evaluate(() => window.dev.lights === 0), "nothing held before the answer");
+  await p.click("#fm1-from-browser");
+  check(await until(p, () => /Connected/.test(document.querySelector("#fm1-said").textContent)) && await same(p), `connected: ${await said(p)}`);
+  check(!p.errs.length, `no page errors ${p.errs}`);
+  await p.context().close();
+}
+{ // the same without an FM-1 that answers
+  const p = await open({ allowed: true, dead: true });
+  check(await until(p, () => /^No FM-1/.test(document.querySelector("#fm1-said").textContent), null, 15000), `no FM-1: ${await said(p)}`);
+  check(await p.evaluate(() => !document.querySelector("dialog")), "no question then");
+  await p.context().close();
+}
+{ // MIDI not asked for yet: the page asks for the FM-1 at switching on, and goes on to what to work on
+  const p = await open({ lang: "de", may: "prompt" });
+  check(await until(p, () => document.querySelector("dialog[open] #fm1-with")), "asked for an FM-1 at switching on");
+  await sleep(200);
+  await shot(p, "fm1-angeschlossen");
+  check(await p.evaluate(() => window.dev.asked === 0), "the browser's own question not before the answer");
+  await p.click("#fm1-with");
+  check(await until(p, () => document.querySelector("dialog[open] #fm1-from-device")), "then what to go on with");
+  await p.context().close();
+  const q = await open({ may: "prompt" });
+  await q.click("#fm1-without");
+  await sleep(300);
+  check(await q.evaluate(() => !document.querySelector("dialog") && window.dev.asked === 0 && !document.querySelector("#fm1-connect").disabled), "without one: nothing more asked, the button stays");
+  await q.context().close();
+}
+{ // the page's volume: louder than the FM-1 puts it out, never cut off, and kept
+  const p = await open();
+  const r = await p.evaluate(async () => {
+    const { limiter, loudness } = await import("./app_own.js");
+    const through = async (peak) => {             // a 220 Hz tone of that peak (the FM-1's), a second of it
+      const ac = new OfflineAudioContext(1, 44100, 44100), o = new OscillatorNode(ac, { frequency: 220 }), g = new GainNode(ac, { gain: peak * loudness(75) }), l = limiter(ac);
+      o.connect(g).connect(l.input); l.output.connect(ac.destination); o.start();
+      const out = (await ac.startRendering()).getChannelData(0), end = out.subarray(22050, 22050 + 44100 / 2);
+      let re = 0, im = 0, all = 0;                 // (what isn't the tone: the distortion)
+      end.forEach((v, i) => { const w = 2 * Math.PI * 220 * i / 44100; re += v * Math.cos(w); im += v * Math.sin(w); all += v * v; });
+      const tone = 2 * (re * re + im * im) / end.length;
+      return { max: out.reduce((a, v) => Math.max(a, Math.abs(v)), 0), end: end.reduce((a, v) => Math.max(a, Math.abs(v)), 0), thd: Math.sqrt(Math.max(0, all - tone) / all) };
+    };
+    return { soft: await through(0.05), loud: await through(0.4), over: await through(1), same: loudness(50), off: loudness(0) };
+  });
+  check(r.same === 1 && r.off === 0 && Math.abs(r.soft.end / 0.05 - 3.162) < 0.05, `10 dB louder: ${(r.soft.end / 0.05).toFixed(2)} times`);
+  check(r.soft.thd < 0.002 && r.loud.thd < 0.02, `clean: ${(100 * r.soft.thd).toFixed(2)} % soft, ${(100 * r.loud.thd).toFixed(2)} % at the FM-1's loudest`);
+  check(r.over.max <= 0.951 && r.loud.end > 0.55, `never over the top: ${r.over.max.toFixed(3)} at most, a loud part at ${r.loud.end.toFixed(2)}`);
+  await p.fill("#volume", "90");
+  check(await p.evaluate(() => localStorage.getItem("drift-emu-volume")) === "90", "the slider's place is kept");
+  check(!p.errs.length, `no page errors ${p.errs}`);
+  await p.context().close();
+}
+{ // a new version on the server, the files of the one before kept by the browser for 10 minutes: the new one runs
+  maxAge = 600;
+  const c = await b.newContext(), p = await c.newPage();
+  const word = () => p.evaluate(async () => (await import("./app_own.js")).which);
+  swap = (f, t) => f.endsWith("app_own.js") ? t + "\nexport const which = 1;" : t;
+  await p.goto(url); await p.evaluate(() => emuFresh);
+  check(await word() === 1, "the version before");
+  swap = (f, t) => f.endsWith("app_own.js") ? t + "\nexport const which = 2;" : f.endsWith("index.html") ? t.replace(/(const EMU_VERSION = ")[0-9a-f]+/, "$1abc123") : t;
+  await p.goto("about:blank"); await p.goto(url);
+  check(await p.waitForFunction(() => EMU_VERSION === "abc123", null, { timeout: 5000 }).then(() => true, () => false), "the new page, without a forced reload");
+  await p.evaluate(() => emuFresh);
+  check(await word() === 2, "and its new scripts");
+  swap = (f, t) => t; maxAge = 0;
+  await c.close();
+}
+{ // what is made while it plays: kept without a stop, and the browser asks before it closes too early
+  const p = await open();
+  const raw = () => p.evaluate(() => localStorage.getItem("loom-emu-store"));
+  const tap = async (i) => { await p.evaluate((n) => holdDown("t", "btn", n), i); await sleep(120); await p.evaluate(() => letGo("t")); await sleep(250); };
+  await sleep(3500);
+  await tap(B.GLO);
+  await tap(B.PLAY);
+  const was = await raw();
+  await p.evaluate(() => turn(knobs.KNOB4, -9));
+  await sleep(900);
+  const asked = [];
+  p.on("dialog", async (d) => { asked.push(d.type()); await d.dismiss(); });
+  await p.mouse.click(5, 5);
+  p.close({ runBeforeUnload: true });
+  await sleep(700);
+  check(asked.join() === "beforeunload", `closing with changes not saved asks first (${asked})`);
+  check(await until(p, (w) => localStorage.getItem("loom-emu-store") !== w, was), "saved while it plays");
+  check(await p.evaluate(() => buttons.PLAY && window.emuLast && (window.emuLast.buttons >>> 10 & 1) === 1), "and it plays on");
+  await sleep(1200);
+  const end = p.waitForEvent("close", { timeout: 4000 }).then(() => true, () => false);
+  p.close({ runBeforeUnload: true });
+  check(await end && asked.length === 1, "then it closes without a question");
 }
 { // the browser's state, the controls, the FM-1 at rest, letting go
   const p = await open({ lang: "de" });

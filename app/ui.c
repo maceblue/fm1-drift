@@ -8670,11 +8670,17 @@ void ui_init(void)
 #define AUTOSAVE_MS 3000u
 #define WHERE_MS 10000u
 #define AUTOSAVE_QUIET 90u                       /* blocks of quiet (256 samples: about 0.5 s) */
+#ifdef PLAT_WEB                                  /* the browser version writes to memory: no gap in the sound, so it saves
+                                                  * while it plays too (a page closed then lost the beat, 2027-01-01) */
+#define AUTOSAVE_BUSY() 0
+#else
+#define AUTOSAVE_BUSY() (playing() || eng_voices || eng_quiet < AUTOSAVE_QUIET)
+#endif
 static void autosave(void)
 {
     const int moved = !ui.dirty && project_moved();
-    if ((!ui.dirty && !moved) || (proj.rsv[2] & AUTOSAVE_OFF) || proj_slot >= NPROJ || playing() || seq.rec || seq.rec_wait || ui.ask || lst.open ||
-        ui.btn || ui.keys || plat_ms() - ui.act_t < (moved ? WHERE_MS : AUTOSAVE_MS) || eng_voices || eng_quiet < AUTOSAVE_QUIET)
+    if ((!ui.dirty && !moved) || (proj.rsv[2] & AUTOSAVE_OFF) || proj_slot >= NPROJ || AUTOSAVE_BUSY() || seq.rec || seq.rec_wait || ui.ask || lst.open ||
+        ui.btn || ui.keys || plat_ms() - ui.act_t < (moved ? WHERE_MS : AUTOSAVE_MS))
         return;
 #if LOOM_CARD
     if (card_streaming())                        /* (the card build: not while a card sample sounds) */

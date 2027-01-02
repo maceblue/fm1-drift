@@ -68,6 +68,8 @@ nur `tests/scenarios/largetype.xy` nicht.
 **FM-1 als Bedienfeld der Browser-Version** (`app/remote.c`, `app/web/emu/link.js`, ab Drift 0.2)
 - Auf der Seite: einschalten, FM-1 VERBINDEN. Regler, Tasten und MASTER des FM-1 bedienen dann den Browser, sein Display und
   seine Lichter zeigen das Bild aus dem Browser. Der Ton kommt aus dem Browser (Marcus' Entscheidung), der FM-1 schweigt.
+- Direkt nach dem Einschalten fragt die Seite, ob ein FM-1 angeschlossen ist. Hat der Browser MIDI für sie schon erlaubt,
+  sucht sie ihn ohne diese Frage und fragt gleich, womit es weitergeht. Später geht es mit dem Knopf FM-1 VERBINDEN.
 - Beim Verbinden fragt die Seite: mit dem Projekt vom FM-1, mit dem Stand aus dem Browser oder neu beginnen. Die eigenen
   Samples des FM-1 kommen mit, wenn es welche gibt, und bleiben im Browser (Baustein `data`).
 - Solange die Seite den FM-1 hält, hört und speichert er selbst nichts. Meldet sie sich 5 Sekunden nicht, ist er wieder
@@ -76,6 +78,12 @@ nur `tests/scenarios/largetype.xy` nicht.
   selbst noch einmal (SEL ja, HOME nein).
 - Eigenes Protokoll in LOOM-8s SysEx-Rahmen (Befehle 48 bis 51, beschrieben in `app/remote.c`), ein Befehl nach dem
   anderen. `mirror` in `fm1.toml` bleibt aus, es bräuchte 7,8 KB Arbeitsspeicher; das hier braucht 40 Byte.
+- Die Browser-Version speichert auch während der Wiedergabe, etwa 3 Sekunden nach der letzten Änderung, und fragt vor dem
+  Schließen nach, wenn noch etwas nicht gespeichert ist. Der FM-1 speichert weiter erst nach dem Stop (ein Schreiben in
+  den Flash unterbricht dort den Ton). Die Webseite und die Datei zum Doppelklicken haben getrennte Speicher.
+- Lautstärke: Die Seite hat einen eigenen Regler hinter dem FM-1 (`volume` und `limiter` in `app/web/emu/app.js`). Ab Werk
+  10 dB lauter, als der FM-1 den Ton ausgibt, mit Limiter. Der FM-1 selbst und seine Dateien bleiben, wie sie sind.
+- Neue Fassungen lädt die Seite von selbst (`FRESH` in `tools/emu_page.py`): Beim Öffnen prüft der Browser seine Kopien.
 - Test: `tests/host/link_page.mjs` (die Seite in Chromium, dahinter als FM-1 dieselbe Firmware ein zweites Mal).
 
 **Startfehler der Browser-Version behoben** (`tools/emu_page.py`): Der Kern brach beim Start oft ab, weil die Abfrage der
@@ -145,7 +153,7 @@ Danach LOOM-8s Klänge laden, sonst bleiben Teile der Drum-Kits stumm: `python3 
 | Browser-Version | Start 30 von 30 Mal (vorher 5 von 12) |
 | Geräte-Fassung 0.90 (b215623) | am 1. Januar 2027 von RemoteFM1 0.4.1 aus auf Marcus' FM-1 aufgespielt, läuft: kein Knacksen, Regler und Tasten gehen |
 | Geräte-Fassung drift-0.1 (letzter Stand bleibt erhalten) | gebaut (562.572 B, Arbeitsspeicher wie 0.90); am 1. Januar 2027 von 0.90 aus aufgespielt, startet, Projekte und Klänge erhalten; von Marcus bestätigt |
-| Geräte-Fassung drift-0.2 (Bedienfeld für den Browser) | gebaut (563.748 B, Arbeitsspeicher 484.000 B), im Simulator geprüft; am 1. Januar 2027 von 0.1 aus aufgespielt, startet, Projekte und Klänge erhalten; Verbindung mit dem Browser am echten Gerät noch nicht bestätigt |
+| Geräte-Fassung drift-0.2 (Bedienfeld für den Browser) | gebaut (563.748 B, Arbeitsspeicher 484.000 B), im Simulator geprüft; am 1. Januar 2027 von 0.1 aus aufgespielt, startet, Projekte und Klänge erhalten; Verbindung mit dem Browser von Marcus am 2. Januar 2027 bestätigt |
 | Noch nicht am Gerät getestet | Bluetooth, USB-Audio, SD-Karten-Fassung, Dauerlauf, Aufspielen über eine Webseite, Weg zurück zur Originalfirmware |
 
 ## Arbeitsregeln
