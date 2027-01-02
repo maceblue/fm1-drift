@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // A real FM-1 running Drift, connected to the browser version: its buttons, keys, knobs and MASTER work the emulated
 // one, its screen and lights show the emulated one's, and it rests meanwhile (app/remote.c: the protocol). The sound is
-// the browser's. On connecting the page asks what to go on with: the FM-1's open project, the browser's, or a new one.
+// the browser's. It connects by a click, or at switching on (where MIDI isn't allowed yet the page asks first whether there is an FM-1). On connecting the page asks what to go on with: the FM-1's open project, the browser's, or a new one.
 // Nothing is written to the FM-1 but by "Save to the FM-1", and there only after SEL on the FM-1 itself.
 // tools/emu_page.py puts this after FM1 (tools/make_pages.py link_lib: the backup and samples pages' code) as
 // fm1_link.js; it works through the page's own names (base/web/emu/index.html), as app.js does.
@@ -20,6 +20,8 @@ const EN = {
   seeking: "Looking for the FM-1…",
   none: "No FM-1 running Drift found. Connect it with a USB data cable and switch it on. Close other programs and tabs that use its MIDI.",
   old: "The Drift on the FM-1 can't do this yet. It needs version 0.2 or later.", update: "Install the update",
+  offer: "Is your FM-1 connected?", without: "Play without an FM-1",
+  offerSub: "With an FM-1 on the USB cable you go on with its project here and play with its knobs and keys. Next, the browser asks whether this page may use MIDI: allow it.",
   title: "What do you want to go on with?",
   device: "The project on the FM-1", deviceSub: (n) => `Project ${n} comes into the browser, and you go on working on its sound.`,
   deviceNone: "No project is open on the FM-1.",
@@ -49,6 +51,8 @@ const DE = {
   seeking: "Der FM-1 wird gesucht…",
   none: "Kein FM-1 mit Drift gefunden. Schließ ihn mit einem USB-Datenkabel an und schalte ihn ein. Schließ andere Programme und Tabs, die sein MIDI benutzen.",
   old: "Das Drift auf dem FM-1 kann das noch nicht. Es braucht Version 0.2 oder neuer.", update: "Update installieren",
+  offer: "Ist dein FM-1 angeschlossen?", without: "Ohne FM-1 spielen",
+  offerSub: "Mit einem FM-1 am USB-Kabel machst du hier mit seinem Projekt weiter und spielst mit seinen Reglern und Tasten. Als Nächstes fragt der Browser, ob die Seite MIDI verwenden darf: Erlaube es.",
   title: "Womit möchtest du weitermachen?",
   device: "Mit dem Projekt vom FM-1", deviceSub: (n) => `Projekt ${n} kommt in den Browser, und du arbeitest an seinem Sound weiter.`,
   deviceNone: "Auf dem FM-1 ist kein Projekt offen.",
@@ -289,6 +293,13 @@ export function link(ctx) {
     save.hidden = true;
   }
   addEventListener("pagehide", () => { if (held) held.bye(); });
+  // closing or reloading the page with changes the autosave hasn't kept yet: the browser asks first
+  let unsaved = false;
+  setInterval(async () => { unsaved = !!((await emuState(2)).flags & UNSAVED); }, 500);
+  let forget = false;                                // (Factory reset, pressed twice: that is asking enough)
+  const reset = document.getElementById("reset");
+  if (reset) reset.addEventListener("click", () => { if (reset.dataset.armed) forget = true; }, { capture: true });
+  addEventListener("beforeunload", (e) => { if (unsaved && !forget) { e.preventDefault(); e.returnValue = true; } });
 
   const devFrame = async (link, op) => {             // PANEL over the backup page's Link -> its state, null: no answer
     for (let t = 0; t < 2; t++) {
@@ -302,9 +313,14 @@ export function link(ctx) {
     return null;
   };
 
-  async function connect() {
-    if (!navigator.requestMIDIAccess) { say(T.noMidi); return; }
-    say(T.allow);
+  /** auto: at switching on. MIDI allowed already: the FM-1 looked for at once; not asked for yet: the page's own
+   *  question first (the browser's alone says nothing about an FM-1); refused once: only by the click */
+  async function connect(auto) {
+    if (!navigator.requestMIDIAccess) { if (!auto) say(T.noMidi); return; }
+    let may = "";
+    try { may = (await navigator.permissions.query({ name: "midi", sysex: true })).state; } catch { /* not known here */ }
+    if (auto && (may === "denied" || (may !== "granted" && !(await offer())))) return;
+    if (may !== "granted") say(T.allow);
     let access;
     try { access = await navigator.requestMIDIAccess({ sysex: true }); } catch { say(T.denied); return; }
     say(T.seeking);
@@ -321,6 +337,20 @@ export function link(ctx) {
     if (how) { take(); say(T.on); } else say(T.hint);
   }
 
+  /** at switching on: play with an FM-1 or without? true: with */
+  function offer() {
+    const yes = el("button", { type: "button", id: "fm1-with", className: "go", textContent: T.connect }), no = el("button", { type: "button", id: "fm1-without", textContent: T.without });
+    const d = el("dialog", { className: "fm1-ask" }, el("h2", { id: "fm1-offer-h", textContent: T.offer }), el("p", { textContent: T.offerSub }), el("div", { className: "row" }, no, yes));
+    d.setAttribute("aria-labelledby", "fm1-offer-h");
+    document.body.append(d);
+    return new Promise((done) => {
+      const finish = (v) => { d.close(); d.remove(); done(v); };
+      yes.addEventListener("click", () => finish(true));
+      no.addEventListener("click", () => finish(false));
+      d.addEventListener("cancel", (e) => { e.preventDefault(); finish(false); });
+      d.showModal();
+    });
+  }
   /** the question on connecting; true: the FM-1 may be held now */
   async function ask(st) {
     await new Promise((r) => setTimeout(r));         // (the emulator's own state first)
@@ -447,10 +477,11 @@ export function link(ctx) {
     go.disabled = save.disabled = false;
   };
   go.addEventListener("click", busy(async () => {
-    if (!held) { await connect(); return; }
+    if (!held) { await connect(false); return; }
     await letGoOf();
     off();
     say(T.off);
   }));
   save.addEventListener("click", busy(saveTo));
+  busy(() => connect(true))();
 }

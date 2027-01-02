@@ -19,6 +19,8 @@ a change to fm1-base's page shows here as an error, not as a page without its he
 
     tools/emu_page.py            (./build.sh --web runs it)
 """
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -45,6 +47,37 @@ def once(page, old, new, what):
     if n != 1:
         raise SystemExit(f"emu_page: fm1-base's page has {n} of {what} ({old[:60]!r}), not one")
     return page.replace(old, new)
+
+
+# A new version without a forced reload: GitHub Pages lets a browser keep every file 10 minutes, so an earlier visit's
+# scripts ran on. Asking with "no-cache" makes the browser check its copies (a few bytes each when nothing changed), and
+# what the page loads after that is the new one. The page itself too: another version's is loaded once more.
+FRESH = """<script>
+const EMU_VERSION = "%s";
+const emuFresh = location.protocol === "file:" ? Promise.resolve() : (async () => {
+  const get = (f) => fetch(f, { cache: "no-cache" }).then((r) => r.ok ? r.text() : "").catch(() => "");
+  const at = location.href.split("#")[0], page = await get(at);
+  const other = (page.match(/const EMU_VERSION = "([0-9a-f]+)"/) || [])[1];
+  let tried = "";
+  try { tried = sessionStorage.getItem("emu-version"); sessionStorage.setItem("emu-version", other || ""); } catch { tried = other; }
+  if (other && other !== EMU_VERSION && tried !== other) { location.reload(); await new Promise(() => {}); }
+  await Promise.all(%s.map(get));
+})();
+</script>
+"""
+
+
+def fresh(at):
+    page = at.read_text()
+    files = sorted(f.relative_to(at.parent).as_posix() for f in at.parent.rglob("*")
+                   if f.suffix in (".js", ".wasm") and f.relative_to(at.parent).parts[0] not in ("o2", "web"))
+    h = hashlib.sha256(page.encode())
+    for f in files:
+        h.update((at.parent / f).read_bytes())
+    page = once(page, "</head>", FRESH % (h.hexdigest()[:12], json.dumps(files)) + "</head>", "</head>")
+    at.write_text(once(page, "    if (speakMode() === \"voice\") voiceOn();\n    const [wasm]",
+                       "    if (speakMode() === \"voice\") voiceOn();\n    await Promise.race([emuFresh, new Promise((r) => setTimeout(r, 5000))]);\n"
+                       "    const [wasm]", "switching on"))
 
 
 def main():
@@ -97,6 +130,7 @@ def main():
       this.ex = null;                                 // (silent from here on; the page says so)
       return true;
     }""", "the worklet's render"))
+    fresh(PAGE)
     print(f"emu      page: fm1-base's, with {', '.join(parts)} from {PARTS.relative_to(ROOT)}")
 
 

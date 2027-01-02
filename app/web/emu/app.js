@@ -69,11 +69,50 @@ function stopped(ctx) {
   });
 }
 
+/** the page's own volume, behind the emulated FM-1 (its sound and its files stay as they are): what the FM-1 puts out
+ *  leaves room, at MASTER's end a busy beat is at -20 dB or so, so it is made 10 dB louder here, more or less by the
+ *  slider; a limiter holds the loud parts, and what gets past it is rounded, never cut off */
+const VOLUME = "drift-emu-volume";
+export const loudness = (v) => v <= 0 ? 0 : 10 ** ((v - 50) * 0.4 / 20);    // (50: as the FM-1 puts it out; 75: +10 dB, 100: +20)
+const ROOF = 0.95, KNEE = 0.8;
+export function limiter(ac) {
+  const lim = new DynamicsCompressorNode(ac, { threshold: -2, knee: 0, ratio: 20, attack: 0.001, release: 0.12 });
+  // (the compressor makes up its own gain, by the Web Audio standard: (1 / what 0 dB comes out as) ^ 0.6. Undone here)
+  const unmade = new GainNode(ac, { gain: 10 ** ((-2 + 2 / 20) * 0.6 / 20) });
+  const n = 4097, curve = Float32Array.from({ length: n }, (_, i) => {
+    const x = 4 * (2 * i / (n - 1) - 1), a = Math.abs(x);               // (-4 .. 4, the shaper's -1 .. 1)
+    return Math.sign(x) * (a <= KNEE ? a : KNEE + (ROOF - KNEE) * Math.tanh((a - KNEE) / (ROOF - KNEE)));
+  });
+  const quarter = new GainNode(ac, { gain: 0.25 }), round = new WaveShaperNode(ac, { curve });
+  lim.connect(unmade).connect(quarter).connect(round);
+  return { input: lim, output: round };
+}
+function volume({ ac }) {
+  const de = document.documentElement.lang === "de", mute = $("mute");
+  let v = 75;
+  try { const kept = localStorage.getItem(VOLUME); if (kept !== null && +kept >= 0 && +kept <= 100) v = +kept; } catch { /* private window */ }
+  const boost = new GainNode(ac, { gain: loudness(v) }), lim = limiter(ac);
+  gain.disconnect();
+  gain.connect(boost).connect(lim.input);
+  lim.output.connect(ac.destination);
+  const box = document.createElement("label"), slider = document.createElement("input");
+  box.className = "keys";
+  Object.assign(slider, { type: "range", id: "volume", min: 0, max: 100, step: 1, value: v });
+  box.append(de ? "Lautstärke " : "Volume ", slider);
+  box.title = de ? "Nur im Browser. Der FM-1 selbst bleibt, wie er ist." : "In the browser only. The FM-1 itself stays as it is.";
+  slider.addEventListener("input", () => {
+    boost.gain.setTargetAtTime(loudness(+slider.value), ac.currentTime, 0.02);
+    try { localStorage.setItem(VOLUME, slider.value); } catch { /* private window */ }
+  });
+  mute.after(box);
+}
+
 export function attach(ctx) {
   moveStore();
   tips();
   keyboard();
   stopped(ctx);
+  volume(ctx);
   link(ctx);
 }
 export function message(m) { linkMessage(m); }
