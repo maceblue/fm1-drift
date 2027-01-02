@@ -46,11 +46,11 @@ bestätigst.
 
 ## Status
 
-- **Browser-Version**: funktioniert, gespielt wird mit Maus, Touch oder Tastatur. Die Verbindung mit dem FM-1 ist bisher
-  nur im Simulator geprüft.
+- **Browser-Version**: funktioniert, gespielt wird mit Maus, Touch oder Tastatur. Die Verbindung mit einem echten
+  FM-1 funktioniert.
 - **Firmware für den FM-1**: läuft auf einem echten FM-1. Drift wurde dort mit dem Installationsprogramm für die
-  Kommandozeile (`base/tools/fm1_install.py`) aufgespielt. Bei 0.1 passen Ton, Display und Bedienung, 0.2 ist seit dem
-  1. Januar 2027 auf dem Gerät. Ausprobiert ist es bisher auf einem FM-1. Dort noch nicht getestet: der Web-Installer, Bluetooth, USB-Audio und stundenlanges Spielen.
+  Kommandozeile (`base/tools/fm1_install.py`) aufgespielt. Ton, Display und Bedienung passen. Ausprobiert ist es
+  bisher auf einem FM-1. Dort noch nicht getestet: der Web-Installer, Bluetooth, USB-Audio und stundenlanges Spielen.
 
 Installiere es auf eigene Gefahr und mach vorher ein Backup. Der Installer kann die Firmware von M-VAVE zurückspielen.
 Startet der FM-1 nicht mehr, [holt ein Mac sie per USB zurück](docs/MANUAL.md#recover-an-fm-1-that-wont-start) (englisch).

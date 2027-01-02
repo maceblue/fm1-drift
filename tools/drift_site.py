@@ -19,8 +19,8 @@ from pathlib import Path
 REPO = "https://github.com/maceblue/fm1-drift"
 LOOM = "https://github.com/charlesvestal/fm1-loom"
 MANUAL_RECOVER = "../manual/#recover-an-fm-1-that-wont-start"
-TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Ton, Display und Bedienung passen dort. Neu in Drift 0.2 ist "
-         "die Verbindung mit dem Browser, sie ist bisher nur im Simulator geprüft. Drift ist auf einem Gerät ausprobiert: Installiere es auf eigene Gefahr und mach vorher ein Backup.")
+TRIED = ("<strong>Läuft auf dem echten FM-1.</strong> Ton, Display und Bedienung passen dort, und die Verbindung mit "
+         "dem Browser funktioniert. Drift ist bisher auf einem Gerät ausprobiert: Installiere es auf eigene Gefahr und mach vorher ein Backup.")
 LOGO = Path(__file__).resolve().parents[1] / "docs" / "drift"     # logo.svg, icon.svg: the start animation's threads
 
 BUTTON = f"""<section class="drift-install" aria-labelledby="drift-install-h">
